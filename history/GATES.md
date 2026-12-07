@@ -91,8 +91,8 @@ Oracle notes: G6 is history/layout.mjs (the band, the claim with its mark, the b
   EXPECT: CI GREEN OK
   EVIDENCE: automatic-evidence=v1; definition-sha256=a3be83e6d076b17da12ed60c43bc65d608a8747e785b471f828ff7bc96c865f2; exit=0; EXPECT=matched; output-sha256=46f60f5886b970800799574b05ec2bb689e2a7795650bd01d2f20c453c0cfde4; output-bytes=180; shell=/bin/sh; cwd=/home/user/PROC-price-variance; path=dfbdf1c2e356/16 entries
 
-- [ ] G18: Merged by hand into the live branch; GitHub Pages serves the new version at the live address (WebFetch or browser evidence: version string seen) and the live-site workflow passed on the merged commit where there is one
-  EVIDENCE: pending
+- [x] G18: Merged by hand into the live branch; GitHub Pages serves the new version at the live address (WebFetch or browser evidence: version string seen) and the live-site workflow passed on the merged commit where there is one
+  EVIDENCE: PR #6 merged by hand (3567dea); WebFetch of https://victorpflueger.github.io/PROC-price-variance/ shows "version 3.0.0" and generator "Price Variance Agent 3.0.0", no Play; the live-site workflow failed on 3567dea (its test pressed 5 too early), fixed in PR #7, and passed on bfa7e7e (run 47931308979)
 
 - [x] G19: The PR body lists what changed, the GATES result (met/unmet/abandoned), skills used and findings, For Vici and For the website
   EVIDENCE: PR #6 body: What changed, GATES, Skills used and findings, Screenshots, For Vici, For the website
