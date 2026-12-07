@@ -1,11 +1,11 @@
-// Gate oracle for the Vici 2.0 rebuild: no test was skipped or deleted to get green. It compares this tree with
-// 8.0.0 on main (git show main:…):
-//   files   every test file of 8.0.0 is still here;
+// Gate oracle G12 for the Vici 2.0 rebuild (taken over from Rebate Hunter 3.0.0): no test was skipped or deleted
+// to get green. It compares this tree with 2.1.0, the base in history/base.txt (git show <base>:…):
+//   files   every test file of 2.1.0 is still here;
 //   suites  every suite tests/run-all.mjs ran is still run;
 //   cases   every named case of the browser suites is still there, or replaced by the one named in REPLACED
-//           with the reason (a case for a control that 9.0.0 removes on purpose);
+//           with the reason (a case for a control that 3.0.0 removes on purpose);
 //   skips   no test file gains a skip (test.skip, it.skip, describe.skip, a "SKIP" line, process.exit(0) early)
-//           beyond what 8.0.0 had.
+//           beyond what 2.1.0 had.
 // Control: the same comparison against a tree with a file, a suite and a case removed must fail.
 // Prints NO TEST DROPPED. Usage: node history/no-test-dropped.mjs [base ref, default main]
 import { execFileSync } from "node:child_process";
@@ -14,7 +14,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const BASE = process.argv[2] || "main";
+const BASE = process.argv[2] || readFileSync(path.join(ROOT, "history", "base.txt"), "utf8").trim();
 const git = (...a) => execFileSync("git", a, { cwd: ROOT, encoding: "utf8" });
 const REPLACED = { "showcase:play": { by: "showcase:still", why: "Play is removed on purpose (Vici 2.0: nothing moves on by itself); still proves no step moves and the keys do" } };
 
@@ -27,7 +27,7 @@ const now = {
   read: (f) => (existsSync(path.join(ROOT, f)) ? readFileSync(path.join(ROOT, f), "utf8") : "")
 };
 const suites = (src) => [...src.matchAll(/\{ id: "([a-z-]+)"/g)].map((m) => m[1]);
-const cases = (suite, src) => [...src.matchAll(/if \(run\("([a-z]+)"\)\)/g)].map((m) => `${suite}:${m[1]}`);
+const cases = (suite, src) => [...src.matchAll(/if \(wanted\("([a-z]+)"\)\)/g)].map((m) => `${suite}:${m[1]}`);
 const SKIPS = /\b(?:test|it|describe)\.skip\b|^\s*console\.log\(`?["']?SKIP|process\.exit\(0\)/gm;
 const skips = (src) => (src.match(SKIPS) || []).length;
 
@@ -46,13 +46,13 @@ function compare(before, after) {
   return out;
 }
 
-// Control: a tree without tests/hexagon.mjs, without the live suite and without showcase:turn must fail.
+// Control: a tree without tests/hexagon.mjs, without the live suite and without showcase:steps must fail.
 const broken = {
   files: now.files.filter((f) => f !== "tests/hexagon.mjs"),
-  read: (f) => now.read(f).replace(/\{ id: "live"[^\n]*\n/, "").replace('if (run("turn"))', 'if (false)').concat(f === "tests/story.mjs" ? "\nit.skip('x');\n" : "")
+  read: (f) => now.read(f).replace(/\{ id: "live"[^\n]*\n/, "").replace('if (wanted("steps"))', 'if (false)').concat(f === "tests/unit.mjs" ? "\nit.skip('x');\n" : "")
 };
 const caught = compare(was, broken);
-const want = ["test file removed: tests/hexagon.mjs", "suite no longer run: live", "case removed: showcase:turn", "tests/story.mjs gains a skip"];
+const want = ["test file removed: tests/hexagon.mjs", "suite no longer run: live", "case removed: showcase:steps", "tests/unit.mjs gains a skip"];
 const missed = want.filter((w) => !caught.some((c) => c.startsWith(w)));
 if (missed.length) { console.log(`FAIL  control: not caught: ${missed.join("; ")}`); process.exit(1); }
 console.log(`PASS  control: a removed file, suite and case and an added skip are all caught`);

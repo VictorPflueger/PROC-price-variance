@@ -1,6 +1,7 @@
-// Gate oracle for the Vici 2.0 rebuild: nothing moves on by itself. Each state the presenter can leave the
+// Gate oracle G5 for the Vici 2.0 rebuild (taken over from Rebate Hunter 9.0.0): nothing moves on by itself. Each state the presenter can leave the
 // page in is opened in its own browser page and left alone for 30 s (IDLE_MS): the guide open on start, steps
-// 1 to 5 before the decision, step 4 just decided, step 5 with the drafts waiting, and the end. Before and
+// 1 to 4 before the decision, a link to step 5, step 4 just decided, step 5 with the drafts waiting, the end, the
+// consultants' case waiting for the person's confirmation, and the live-run dialog open. Before and
 // after, it reads the current step, the claim, the open dialog and the bar's words; any change fails the gate.
 // It also fails on a Play control or a countdown on any of them. The states wait side by side, so the whole
 // run takes about 30 s more than opening them.
@@ -22,11 +23,14 @@ const read = (p) => p.evaluate(() => ({
 const decide = async (p) => { await p.click("#move button.vc-attention"); await p.waitForTimeout(300); };
 const STATES = [
   ["the guide open on start", "", null],
-  ...["spot", "check", "calculate", "propose"].map((id, i) => [`step ${i + 1}, ${id}, before the decision`, `?guide=0&step=${id}`, null]),
-  ["a link to step 5 before the decision (it opens step 4, where the decision waits)", "?guide=0&step=prepare", null],
-  ["step 4, just decided", "?guide=0&step=propose", decide],
-  ["step 5, the drafts waiting", "?guide=0&step=propose", async (p) => { await decide(p); await p.click("#move button.vc-attention"); await p.waitForTimeout(300); }],
-  ["the end, both drafts approved", "?guide=0&step=propose", async (p) => { await decide(p); await p.click("#move button.vc-attention"); await p.waitForTimeout(300); await p.click("#move button.vc-attention"); await p.waitForTimeout(300); }]
+  ...["tip", "compare", "gap", "decide"].map((id, i) => [`step ${i + 1}, ${id}, before the decision`, `?guide=0&step=${id}`, null]),
+  ["a link to step 5 before the decision (it opens step 4, where the decision waits)", "?guide=0&step=drafts", null],
+  ["step 4, just decided", "?guide=0&step=decide", decide],
+  ["step 5, the drafts waiting", "?guide=0&step=decide", async (p) => { await decide(p); await p.click("#move button.vc-attention"); await p.waitForTimeout(300); }],
+  ["the end, both drafts approved", "?guide=0&step=decide", async (p) => { await decide(p); await p.click("#move button.vc-attention"); await p.waitForTimeout(300); await p.click("#move button.vc-attention"); await p.waitForTimeout(300); }],
+  ["the consultants' case, waiting for the person's confirmation", "?guide=0&case=consultants&step=compare", null],
+  ["another case's end, the gap accepted", "?guide=0&case=hoses&step=decide", async (p) => { await p.selectOption("#accept-reason", { index: 1 }); await p.click(".option--accept button"); await p.waitForTimeout(300); }],
+  ["the live-run dialog open", "?guide=0", async (p) => { await p.click("#run-live"); await p.waitForSelector("#live[open]"); }]
 ];
 
 async function hold(name, query, prepare, sabotage = false) {
@@ -47,7 +51,7 @@ async function hold(name, query, prepare, sabotage = false) {
 }
 
 const [control, ...results] = await Promise.all([
-  hold("control: a script presses Next after 5 s", "?guide=0&step=spot", null, true),
+  hold("control: a script presses Next after 5 s", "?guide=0&step=tip", null, true),
   ...STATES.map(([name, q, prep]) => hold(name, q, prep))
 ]);
 await browser.close();
