@@ -12,37 +12,30 @@ export const NAME = "Price Variance Agent";
  * a control's border, a bar) 3:1 (WCAG 2.2, 1.4.3 and 1.4.11). Tokens are Vici's, without "--vc-".
  */
 export const COLOUR_PAIRS = [
-  // The header, the strip under it and the talk track.
-  ["Header: a key figure's note", "text-muted", "surface", "text"],
-  ["Header: the unexplained gap on its coral tint", "danger-text", "danger-bg", "text"],
-  ["Header: a key figure that moved, on its tint", "success-text", "success-bg", "text"],
-  ["Header: a tinted figure's label and note", "text", "danger-bg", "text"],
-  ["Header: LIVE on lilac", "feature-text", "feature-bg", "text"],
-  ["Strip under the header: what the prototype does", "text-muted", "surface", "text"],
-  ["Talk track: a step's label", "text-muted", "bg", "text"],
-  ["Talk track: the current step's label", "text", "bg", "text"],
-  ["Talk track: the AI notice", "feature-text", "feature-bg", "text"],
-  // The story: the agent's words and the decision log.
-  ["Story: the agent's words on lilac", "text", "feature-bg", "text"],
-  ["Story: replayed or live, on lilac", "feature-text", "feature-bg", "text"],
-  ["Story: a running live step (lilac words)", "feature-text", "surface", "text"],
-  ["Story: the lead and the log's times", "text-muted", "surface", "text"],
-  // The stage: tables, the conversion card, the gap chart, options and drafts (sunken canvas, white panels).
-  ["Stage: a title and a table's figures", "text", "bg-sunken", "text"],
-  ["Stage: a note under a table", "text-muted", "bg-sunken", "text"],
-  ["Stage: a cell's second line", "text-muted", "surface", "text"],
-  ["Stage: the contract tag", "success-text", "success-bg", "text"],
-  ["Conversion: the delivered price (merlot: the figure that counts)", "accent-text", "surface", "text"],
-  ["Gap chart: a plant's name, its price and its euros a year", "text", "bg-sunken", "text"],
-  ["Gap chart: the column heads and a small pair's note", "text-muted", "bg-sunken", "text"],
-  ["Gap chart: the best price's bar and mark", "success-solid", "bg", "mark"],
-  ["Gap chart: the unexplained part", "danger-solid", "bg", "mark"],
-  ["Gap chart: the justified part", "warning-text", "bg", "mark"],
-  ["Gap chart: another pair's bar", "border-strong", "bg", "mark"],
-  ["Options: the agent's recommendation, framed in lilac", "feature-solid", "surface", "mark"],
-  ["Options: the agent's Recommended tag", "feature-text", "feature-bg", "text"],
-  ["Options: an approved option on its tint", "success-text", "success-bg", "text"],
-  ["Start agent: the live card's words on lilac", "text", "feature-bg", "text"]
+  // The head: the claim, its sentence, the key figures and the AI notice.
+  ["Head: what the prototype does, a key figure's note", "text-muted", "bg", "text"],
+  ["Head: a key figure's old value, struck through", "text-muted", "bg", "text"],
+  ["Head: the AI notice", "info-text", "info-bg", "text"],
+  ["Band: LIVE or SIMULATION", "on-band", "band", "text"],
+  // The agent's story: its words in Vici's AI callout, and the decision log.
+  ["Story: the agent's words on its tint", "text", "info-bg", "text"],
+  ["Story: replayed or live, on its tint", "text-muted", "info-bg", "text"],
+  ["Story: a running live step", "info-text", "bg", "text"],
+  ["Story: the lead and the log's times", "text-muted", "bg", "text"],
+  // The stage: tables, the conversion, the gap chart, options and drafts.
+  ["Stage: a table's figures", "text", "bg", "text"],
+  ["Stage: a note under a table, a cell's second line", "text-muted", "bg", "text"],
+  ["Stage: the contract tag", "neutral-text", "neutral-bg", "text"],
+  ["Conversion: its steps on the quiet fill", "text", "bg-subtle", "text"],
+  ["Conversion: a step's note on the quiet fill", "text-muted", "bg-subtle", "text"],
+  ["Gap chart: the best price's line", "text", "bg-subtle", "mark"],
+  ["Gap chart: the unexplained part (the point)", "data-point", "bg-subtle", "mark"],
+  ["Gap chart: a price up to the best price", "data-rest", "bg-subtle", "mark"],
+  ["The agent's sparkle beside its words and drafts", "info-solid", "bg", "mark"],
+  ["Options: the agent's Recommended tag", "info-text", "info-bg", "text"],
+  ["Options and drafts: your decision on the selection", "text", "surface-selected", "text"],
+  ["Drafts: your approved draft's frame", "accent", "surface-selected", "mark"],
+  ["Drafts: the agent's frame", "info-solid", "bg", "mark"]
 ];
 
 /**
@@ -50,9 +43,9 @@ export const COLOUR_PAIRS = [
  * The test reports how far apart they stay under colour-vision deficiency; it does not fail on them.
  */
 export const SEPARATIONS = [
-  ["Gap chart: unexplained (danger) against justified (warning)", "danger-solid", "warning-text"],
-  ["Gap chart: unexplained (danger) against the best price (success)", "danger-solid", "success-solid"],
-  ["Gap chart: another pair's bar against the best price", "border-strong", "success-solid"]
+  ["Gap chart: unexplained (the point) against the rest", "data-point", "data-rest"],
+  ["Gap chart: unexplained against the best price's line", "data-point", "text"],
+  ["Drafts: the agent's frame against your approved draft's frame", "info-solid", "accent"]
 ];
 
 /**
@@ -63,34 +56,38 @@ export const SEPARATIONS = [
  */
 export async function hexagonTour(page, visit) {
   await page.waitForSelector('html[data-boot="ready"]', { timeout: 20000 });
-  await page.waitForSelector("#guide[open]", { timeout: 10000 });
-  await visit("start screen with the guide");
+  await page.waitForSelector("dialog.vc-guide[open]", { timeout: 10000 });
+  await visit("the guide, opened on start");
+  await page.click("dialog.vc-guide .vc-guide__rail .vc-step__button >> nth=-1");
+  await visit("the guide's talk track");
   await page.keyboard.press("Escape");
-  for (const [n, name] of [[1, "the tip"], [2, "like for like"], [3, "the gap"], [4, "your decision"]]) {
-    await page.keyboard.press(String(n));
-    await visit(`step ${n}: ${name}`);
+  await page.waitForFunction(() => !document.querySelector("dialog.vc-guide")?.open, null, { timeout: 5000 }).catch(() => {});
+  for (const [i, name] of ["the tip", "like for like", "the gap", "your decision"].entries()) {
+    await page.click(`#steps .vc-step:nth-child(${i + 1}) .vc-step__button`);
+    await visit(`step ${i + 1}: ${name}`);
   }
-  await page.click(".option[data-recommended='true'] .option-approve");
+  await page.evaluate(() => document.querySelectorAll(".option-more").forEach((d) => { d.open = true; }));
+  await visit("step 4: what each option leaves, open");
+  await page.click("#move #approve-recommended");
   await visit("step 4: decided");
-  await page.keyboard.press("5");
+  await page.click("#move #go");
   // The recommended option in the gloves case allows two drafts; both are written before any is decided.
   await page.waitForFunction(() => document.querySelectorAll(".draft-actions").length >= 2, null, { timeout: 15000 });
   await visit("step 5: the drafts");
-  const approve = page.locator(".draft-actions .vc-button:not(.vc-button--ghost)");
-  for (let k = 0; k < 4 && await approve.count(); k++) {
-    const left = await approve.count();
-    await approve.first().click();
-    await page.waitForFunction((n) => document.querySelectorAll(".draft-actions .vc-button:not(.vc-button--ghost)").length < n, left);
-  }
-  await visit("step 5: drafts decided");
+  await page.click("#move #approve-all");
+  await page.waitForFunction(() => document.querySelector("#move-title")?.textContent.trim() === "Done", null, { timeout: 15000 });
+  await page.evaluate(() => document.querySelectorAll("#story details").forEach((d) => { d.open = true; }));
+  await visit("the end, the decision log open");
   await page.click("#case-button");
   await visit("the case menu");
-  await page.click('#case-menu [data-case="SC-CONSULT"]');
-  await page.keyboard.press("2");
+  await page.locator("#case-menu .vc-menu__item", { hasText: "SAP finance consultants" }).click();
+  await page.waitForSelector('#steps .vc-step[data-step="compare"] .vc-step__button:not([disabled])', { timeout: 15000 });
+  await page.click('#steps .vc-step[data-step="compare"] .vc-step__button');
+  await page.waitForSelector("#move #same", { timeout: 15000 });
   await visit("the consultants' confirmation");
-  await page.click("#start");
-  await page.waitForSelector("#start-dialog[open]", { timeout: 5000 });
-  await visit("Start agent: simulation or live");
+  await page.click("#run-live");
+  await page.waitForSelector("#live[open]", { timeout: 5000 });
+  await visit("the live-run dialog");
   await page.keyboard.press("Escape");
 }
 
@@ -103,15 +100,15 @@ export async function hexagonTour(page, visit) {
 export const PAGE_ICON = {
   icon: "trend-down",
   kind: "prototype",
-  tone: "lilac",
-  favicon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 103.92">
-  <!-- Price Variance Agent's page icon: Vici's trend-down icon in a lilac hexagon cell, the icon and
-       kind proposed for its card on Victor Pflüger's website (VictorPflueger/VIP, data/prototypes.js).
-       Vici's lilac 100 (#f2e9fd) and lilac 900 (#372544); the icon is drawn larger and bolder than
-       on the card so that it still reads at 16 px. -->
-  <polygon points="120,51.96 90,103.92 30,103.92 0,51.96 30,0 90,0" fill="#f2e9fd"/>
-  <g transform="translate(18 9.96) scale(3.5)" fill="none" stroke="#372544" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M4 7 L10 13 L13.5 9.5 L20 16 M14.5 16 H20 V10.5"/>
+  path: "M3 6.5 L9 12.5 L13 8.5 L20.5 16 M15 16 H20.5 V10.5",
+  favicon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <!-- Price Variance Agent's page icon: Vici 2.0's trend-down icon, the icon of its card on Victor
+       Pflüger's website (VictorPflueger/VIP, data/prototypes.js), on the merlot tile of Vici's own
+       favicon (#250010, its icon in cream #f3ebe7). Drawn larger and bolder than in the band so that
+       it still reads at 16 px. -->
+  <path d="M0 0H120V120H0Z" fill="#250010"/>
+  <g transform="translate(7.2 7.2) scale(4.4)" fill="none" stroke="#f3ebe7" stroke-width="2.6" stroke-linecap="butt" stroke-linejoin="miter">
+    <path d="M3 6.5 L9 12.5 L13 8.5 L20.5 16 M15 16 H20.5 V10.5"/>
   </g>
 </svg>
 `

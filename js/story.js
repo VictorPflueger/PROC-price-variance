@@ -1,5 +1,8 @@
 // The five steps and the four key figures, built from a run (js/run.js) and the company data. Every
 // figure comes from the engine's results in the run; this module only chooses and words them.
+// Each step has a claim (one sentence, 56 characters at most, its figure in mark), two exhibits (the
+// stage: what the orders show; the story: what the agent does), each with its caption and its source,
+// and where the page waits for the person, the ask for the decision bar (turn, 75 characters at most).
 // Pure module: the page renders what it returns, and the tests check its words and figures in Node.
 
 import { DEFAULTS } from "./params.js";
@@ -8,9 +11,33 @@ import { asBooked, freightLeftOut, liveWords, money, noun, pct, perUnit, place, 
 
 const EPS = 1e-9;
 const eur0 = (x) => money(x, "EUR", 0);
-const words = (t) => (String(t).match(/\S+/g) || []).length;
 const LABELS = ["The tip", "Like for like", "The gap", "Your decision", "The drafts"];
 const IDS = ["tip", "compare", "gap", "decide", "drafts"];
+/** The five steps: id, label, what the bar says opens next, and what the agent does there in a live run. */
+export const STEPS = [
+  { id: "tip", label: "The tip", next: "the tip and every order it is about", doing: "it finds every order the tip is about" },
+  { id: "compare", label: "Like for like", next: "every price made comparable", doing: "it makes every price comparable" },
+  { id: "gap", label: "The gap", next: "what no reason explains", doing: "it measures the gap against the best price" },
+  { id: "decide", label: "Your decision", next: "the costed options, for you to decide", doing: "it costs the options" },
+  { id: "drafts", label: "The drafts", next: "the drafts your decision allows", doing: "it drafts what your decision allows" }
+];
+/** What each exhibit of the stage shows, as its caption, and where its figures come from. */
+const STAGE_CAPTIONS = {
+  booked: "Every order of the item, as booked", normalise: "Like for like: one order converted, then every price",
+  gap: "Each plant and supplier against the best price", options: "Ways to close the gap, and accepting it",
+  drafts: "Drafts for your approval", confirm: "The orders the agent found", wait: "The agent is working on it", empty: "Nothing to show here"
+};
+const STAGE_SOURCES = {
+  booked: "Source: the fictional company's orders of the last 12 months, as booked.",
+  normalise: "Source: the engine's conversion of each order; exchange rates are the ECB's means over 12 months.",
+  gap: "Source: the engine's comparison of every order, like for like, at today's volume.",
+  options: "Source: the engine's costing of each option; the recommendation is the agent's.",
+  drafts: "Source: written by the agent from your decision; nothing is sent.",
+  confirm: "Source: the free-text orders the agent matched; only a person can confirm them.",
+  wait: "Source: the agent's run, still under way.", empty: "Source: the agent's run."
+};
+/** A claim of 56 characters at most, its figure under the highlighter (mark), or none. */
+const claim = (text, mark = null) => ({ text, mark: mark && text.includes(mark) ? mark : null });
 
 /** The most frequent way a pair's lines are booked, as one representative order line. */
 function typicalLine(lines) {
@@ -59,8 +86,12 @@ export function story({ world, scenario, run, mode = "simulation", params = DEFA
   // 1 The tip: the hint as it came in, and every order of the item as booked.
   const orders = a ? a.lines.length + a.excluded.length : 0;
   const kind = a?.kind === "mpn" ? "one manufacturer part number" : a?.kind === "cluster" ? "one service you confirmed" : "one item number";
+  const plantsN = new Set(pairs.map((p) => p.plant)).size;
   steps.push({
-    title: `“${scenario.seed}”`,
+    claim: a ? claim(`The tip: ${plural(orders, "order")} of one item at ${plural(plantsN, "plant")}`, plural(orders, "order"))
+      : run.confirmation ? claim(`${plural(run.confirmation.lines.length, "order")} may be one service`, plural(run.confirmation.lines.length, "order"))
+        : claim("The agent finds every order the tip is about"),
+    title: `The tip: “${scenario.seed}”`,
     lead: a
       ? `A first hint, not a fact. ${plural(orders, "order")} of the last 12 months share ${kind}: ${plural(new Set(pairs.map((p) => p.plant)).size, "plant")}, ${plural(new Set(pairs.map((p) => p.supplier)).size, "supplier")}, ${new Set(a.lines.map((l) => lineById.get(l.id)?.currency)).size === 1 ? "one currency" : `${new Set(a.lines.map((l) => lineById.get(l.id)?.currency)).size} currencies`}.`
       : "A first hint, not a fact. The agent finds every order it is about before it believes anything.",
@@ -99,6 +130,10 @@ export function story({ world, scenario, run, mode = "simulation", params = DEFA
   ].filter(Boolean) : [];
   const unitPhrase = a ? (a.display_quantity > 1 ? `per ${a.display_quantity} ${noun(a.id, a.base_unit)}` : a.base_unit === "EA" ? "a piece" : `per ${unitName(a.base_unit, {}, a.base_unit)}`) : "";
   steps.push({
+    claim: confirm ? claim("Only you can say these orders are one service")
+      : stopped && !a ? claim("Not one service: nothing is compared")
+        : card?.changed ? claim(card.title, card.rows.at(-1).value)
+          : a ? claim("Every price is already in euros and delivered") : claim("The engine makes every price comparable"),
     title: confirm ? "Only you can say these are the same service" : stopped && !a ? "Not the same service: nothing is compared" : card?.changed ? card.title : "Every price is already in euros and delivered",
     lead: confirm
       ? say(confirm.note) || "Similar texts never make lines comparable. Confirm the cluster, or reject it."
@@ -113,6 +148,8 @@ export function story({ world, scenario, run, mode = "simulation", params = DEFA
   // 3 The gap: the best price at volume sets the bar; the rest is a gap, justified or not.
   const allowance = a && a.justified > EPS ? ` Urgent orders with a recorded reason may pay up to ${pct(params.urgent_allowance)} more: that covers ${eur0(a.justified)} a year.` : "";
   steps.push({
+    claim: !a ? claim("The engine measures the gap") : negative ? claim(`Nothing worth acting on: ${eur0(a.opportunity)} a year`, eur0(a.opportunity))
+      : claim(`${eur0(a.opportunity)} a year that no reason explains`, eur0(a.opportunity)),
     title: !a ? "The gap" : negative ? `Nothing worth acting on: ${eur0(a.opportunity)} a year` : `${eur0(a.opportunity)} a year that no reason explains`,
     lead: !a ? "" : negative
       ? `Below ${eur0(params.materiality_eur)} a year or a ${pct(params.materiality_spread)} spread, the agent proposes nothing. Here the dearest pays ${pct(a.spread, 1)} above the best price.`
@@ -131,11 +168,15 @@ export function story({ world, scenario, run, mode = "simulation", params = DEFA
   // 4 Your decision: the costed options next to accepting the gap.
   const cards = opts ? opts.options.map((o) => ({
     id: o.id, title: say(o.title), risk: say(o.residual_risk), savings: o.savings, oneOff: o.one_off, days: o.days_to_first_saving,
-    residual: o.residual, recommended: o.id === opts.recommended, reasons: o.reasons || null,
+    residual: o.residual, recommended: o.id === opts.recommended, reasons: o.reasons || null, chosen: run.decision?.option_id === o.id ? run.decision.reason || null : null,
     status: run.decision?.option_id === o.id ? "approved" : run.rejected.includes(o.id) ? "rejected" : run.decision ? "closed" : "open"
   })) : [];
   const rec = cards.find((c) => c.recommended);
   steps.push({
+    claim: decided ? (decided.id === "accept" ? claim(`You accepted the gap: ${eur0(decided.residual)} a year stays`, eur0(decided.residual))
+      : claim(`You approved savings of ${eur0(decided.savings)} a year`, eur0(decided.savings)))
+      : rec ? claim(`The agent recommends saving ${eur0(rec.savings)} a year`, eur0(rec.savings))
+        : claim("Nothing to decide in this case"),
     title: decided ? (decided.id === "accept" ? "You accepted the gap" : `Approved: ${say(decided.title)}`) : opts ? "Approve one way to close the gap" : "Nothing to decide",
     lead: decided
       ? (decided.id === "accept" ? `Nothing changes for the suppliers, and ${eur0(decided.residual)} a year stays unexplained. Reason: ${run.decision.reason}.` : "Approved is a decision, not a saving: the euros count as realised only when later orders show them.")
@@ -152,8 +193,13 @@ export function story({ world, scenario, run, mode = "simulation", params = DEFA
   const open = drafts.filter((d) => d.status === "pending").length;
   // Nothing to decide: the honest negative, or a cluster the person said is not one service.
   const none = !decided && !opts && (negative || stopped);
+  const approvedN = drafts.filter((d) => d.status === "approved").length;
   steps.push({
-    title: none ? "No drafts: there was nothing to decide" : !decided ? "Drafts follow your decision" : !drafts.length ? "Drafting…" : open ? `${plural(drafts.length, "draft")} ${drafts.length === 1 ? "waits" : "wait"} for your approval` : `${drafts.filter((d) => d.status === "approved").length} of ${plural(drafts.length, "draft")} approved, nothing sent`,
+    claim: none ? claim("No drafts: there was nothing to decide") : !decided ? claim("The drafts follow your decision")
+      : !drafts.length ? claim("The agent drafts what your decision allows")
+        : open ? claim(`${plural(open, "draft")} ${open === 1 ? "waits" : "wait"} for your approval`, plural(open, "draft"))
+          : claim(`${approvedN} of ${plural(drafts.length, "draft")} approved, nothing sent`, `${approvedN} of ${plural(drafts.length, "draft")}`),
+    title: none ? "No drafts: there was nothing to decide" : !decided ? "Drafts follow your decision" : !drafts.length ? "Drafting…" : open ? "What the agent drafted from your decision" : `${drafts.filter((d) => d.status === "approved").length} of ${plural(drafts.length, "draft")} approved, nothing sent`,
     lead: none ? "The agent drafts only what a decision allows, so this case ends with its finding." : !decided ? "Approve an option in step 4, and the agent drafts what it allows." : "The agent drafts only what your decision allows. Approving clears a draft for a person to send; nothing leaves this page.",
     stage: decided ? { kind: "drafts", drafts, outcome: run.report ? `Report filed: ${decided.id === "accept" ? "the gap accepted with its reason" : `${say(decided.title).replace(/^./, (c) => c.toLowerCase())}, approved`}. Nothing was sent.` : null } : { kind: "empty", text: none ? "Nothing to draft in this case." : "No drafts yet." }
   });
@@ -162,13 +208,14 @@ export function story({ world, scenario, run, mode = "simulation", params = DEFA
   // option, deciding the drafts. Then that click is the step's one primary action, not Next, and the
   // step says whose turn it is and what to do (turn), above the action.
   const waits = [false, !!confirm, false, !!opts && !decided, !!decided && open > 0];
-  const turns = [null, "Say whether these orders are the same service. Only you can.", null,
-    "Approve one way to close the gap, or accept the gap with a reason.",
-    open > 1 ? "Approve or reject each draft. Nothing is sent." : "Approve or reject the draft. Nothing is sent."];
-  steps.forEach((s, i) => Object.assign(s, { id: IDS[i], label: LABELS[i], agent: agent(i), ready: ready(i), waits: waits[i], turn: waits[i] ? turns[i] : null }));
-  if (confirm) for (const i of [2, 3, 4]) Object.assign(steps[i], { title: LABELS[i], lead: "First say in step 2 whether the orders are the same service. Then the engine compares them.", agent: [], recommendation: null, waits: false, turn: null, stage: { kind: "empty", text: "Waits for your answer in step 2." } });
-  // How long Play stays on a step: the time to read its title and lead, between 7 and 14 seconds.
-  for (const s of steps) s.read = Math.min(14000, Math.max(7000, 3000 + 230 * words(`${s.title} ${s.lead}`)));
+  // The ask in the decision bar, 75 characters at most, so it stays one line on a projector.
+  const turns = [null, "Say whether these orders are one service. Only you can.", null,
+    rec ? `Approve the recommended option above, or another, or accept the gap.` : "Approve one way to close the gap above, or accept the gap.",
+    open > 1 ? `${plural(open, "draft")} wait for you. Approving sends nothing.` : "One draft waits for you. Approving sends nothing."];
+  steps.forEach((s, i) => Object.assign(s, { id: IDS[i], label: LABELS[i], next: STEPS[i].next, agent: agent(i), ready: ready(i), waits: waits[i], turn: waits[i] ? turns[i] : null }));
+  if (confirm) for (const i of [2, 3, 4]) Object.assign(steps[i], { claim: claim("First say in step 2 if these orders are one service"), title: LABELS[i], lead: "First say in step 2 whether the orders are the same service. Then the engine compares them.", agent: [], recommendation: null, waits: false, turn: null, stage: { kind: "empty", text: "Waits for your answer in step 2." } });
+  // Each exhibit's caption and source line.
+  for (const s of steps) Object.assign(s, { caption: STAGE_CAPTIONS[s.stage.kind] || "", source: STAGE_SOURCES[s.stage.kind] || STAGE_SOURCES.empty });
   if (working && mode === "live") steps[Math.min(run.reached, 4)].working = say(working);
 
   // A step the run has not reached is closed: in a live run while the agent works, in either mode

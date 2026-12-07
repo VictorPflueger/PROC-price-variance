@@ -73,6 +73,8 @@ export function plain(text, { world, groupId = null, baseUnit = "EA" } = {}) {
     s = s.replace(/\bsuppliers? (\d{5}) \(([^)]+)\)/g, (_, id, name) => name);
     s = s.replace(/\bsupplier (\d{5})\b/g, (_, id) => supplierName(world, id));
     s = s.replace(/\bplant (\d{4})\b/g, (_, id) => place(world, id));
+    // A material number becomes its entry, in the words it is booked under.
+    s = s.replace(/\bmaterial (\d{8})\b/g, (m, id) => { const d = world.material.find((x) => x.id === id)?.description; return d ? `the entry “${d}”` : m; });
     s = s.replace(/\b\d{5}\b/g, (m) => (world.supplier.some((x) => x.id === m) ? supplierName(world, m) : m));
   }
   return s;

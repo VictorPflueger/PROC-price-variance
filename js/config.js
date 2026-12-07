@@ -4,7 +4,7 @@ export const APP = {
   id: "pv",
   name: "Price Variance Agent",
   fullName: "Procurement price variance",
-  version: "2.1.0"
+  version: "3.0.0"
 };
 
 export const ANTHROPIC = {
@@ -70,20 +70,9 @@ export const OPEN_DATA = {
   }
 };
 
-// Every browser storage key, all under this app's own prefix. GitHub Pages serves all of an
-// account's project sites from one origin, so a sister app (Rebate Hunter uses "rh.") must never
-// share a key with this one: no shared API key, intro flag, cost total or failure memory. The one
-// shared key is Vici's theme choice, vc-theme.
-const P = `${APP.id}.`;
-export const STORAGE = {
-  apiKey: `${P}anthropic.key`,          // sessionStorage: this tab only
-  diagnostics: `${P}diag`,              // sessionStorage: data sources that failed recently
-  model: `${P}model`,                   // sessionStorage
-  speed: `${P}speed`,                   // sessionStorage
-  sessionCost: `${P}sessionCostEur`,    // sessionStorage: live spend in this tab
-  introSeen: `${P}introSeen`,           // localStorage: the intro opens by itself only on a first visit
-  consoleText: `${P}consoleText`        // localStorage: larger console text for projectors
-};
+// Nothing is kept in browser storage: the key, the model, the session cost and the memory of failed
+// data sources live in the page's memory and are gone on reload. The one stored value is Vici's own
+// theme choice, vc-theme, which vici-theme.js writes.
 
 export const UI = {
   defaultScenario: "SC-GLOVES"

@@ -1,12 +1,12 @@
-// The page icon: a prototype's mark is the icon its card shows on Victor's website, a Vici icon in a
-// hexagon cell in the colour of the card's kind (lilac for a prototype, teal for a tech-showcase).
-//   favicon   favicon.svg is exactly the card's cell drawn for small sizes (byte for byte);
-//   page      the header and the loading screen show that cell with Vici's classes (the loading
-//             screen's at vc-cell--xl), and the former logo is gone;
+// The page icon: a prototype's mark is the icon its card shows on Victor's website, as Vici 2.0 draws it.
+//   favicon   favicon.svg is exactly that icon on the merlot tile of Vici's favicon (byte for byte),
+//             drawn with Vici's own path for it;
+//   page      the band and the loading screen show the icon beside the name (the loading screen's at
+//             vc-icon--xl), and the 1.x hexagon cell and the former logo are gone;
 //   website   when a checkout of the website (VictorPflueger/VIP) sits next to this repository, its
 //             data/prototypes.js still gives this prototype the same icon and kind. Without one,
 //             that part is skipped and says so. If the card changes, the page icon changes with it.
-// The same file in all four prototypes; the values are in tests/lib/prototype.mjs.
+// The same file in the sister prototypes; the values are in tests/lib/prototype.mjs.
 // Usage: node tests/page-icon.mjs
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
@@ -18,34 +18,26 @@ const results = [];
 const check = (ok, what) => results.push([ok, what]);
 const read = (f) => readFileSync(path.join(APP_ROOT, f), "utf8");
 
-// favicon.svg, byte for byte.
+// favicon.svg, byte for byte, and drawn with Vici's own path for the icon.
 const favicon = read("favicon.svg");
-check(favicon === PAGE_ICON.favicon, `favicon.svg is exactly the ${PAGE_ICON.tone} cell with the ${PAGE_ICON.icon} icon${favicon === PAGE_ICON.favicon ? "" : ` (${favicon.length} bytes, expected ${PAGE_ICON.favicon.length})`}`);
+check(favicon === PAGE_ICON.favicon, `favicon.svg is exactly the merlot tile with the ${PAGE_ICON.icon} icon${favicon === PAGE_ICON.favicon ? "" : ` (${favicon.length} bytes, expected ${PAGE_ICON.favicon.length})`}`);
+const viciCss = read("vici/dist/vici.css");
+const viciPath = ((viciCss.match(new RegExp(`--vc-svg-${PAGE_ICON.icon}:[^;]*?d='([^']+)'`)) || [])[1] || "");
+check(viciPath === PAGE_ICON.path && favicon.includes(`d="${viciPath}"`), `favicon.svg draws the ${PAGE_ICON.icon} icon with Vici's own path ("${viciPath}")`);
 const html = read("index.html");
 check(/<link rel="icon" href="favicon\.svg" type="image\/svg\+xml">/.test(html), "index.html names favicon.svg as the page's icon");
 
-/** The page's hexagon cells in a stretch of markup: [{ classes, icon }]. */
-function cells(markup) {
-  const out = [];
-  for (const m of markup.matchAll(/<span\b([^>]*)>\s*<span class="vc-icon vc-icon--([a-z0-9-]+)"><\/span>\s*<\/span>/g)) {
-    const attrs = m[1];
-    const classes = ((attrs.match(/\bclass="([^"]*)"/) || [])[1] || "").split(/\s+/).filter(Boolean);
-    if (classes.includes("vc-cell")) out.push({ classes, icon: m[2], hidden: /\baria-hidden="true"/.test(attrs) });
-  }
-  return out;
-}
 const section = (re) => (html.match(re) || [])[0] || "";
-const header = section(/<header\b[\s\S]*?<\/header>/);
+const brand = section(/<span class="vc-header__brand">[\s\S]*?<\/span>[^<]*<\/span>/);
 const boot = section(/<div id="boot"[\s\S]*?<\/noscript>/);
-const brand = section(/<div class="brand">[\s\S]*?<\/div>\s*<\/div>/);
-const want = (c, extra = []) => c.icon === PAGE_ICON.icon && c.hidden && c.classes.includes(`vc-cell--${PAGE_ICON.tone}`) && extra.every((x) => c.classes.includes(x))
-  && c.classes.every((x) => ["vc-cell", `vc-cell--${PAGE_ICON.tone}`, ...extra].includes(x));
-const inHeader = cells(brand || header);
-check(inHeader.length === 1 && want(inHeader[0]), `the header's brand shows the cell: vc-cell vc-cell--${PAGE_ICON.tone} with vc-icon--${PAGE_ICON.icon}, hidden from screen readers (${JSON.stringify(inHeader)})`);
-check(/class="brand-name">[^<]+</.test(brand) && brand.includes(NAME), `the header keeps the name "${NAME}" beside the cell`);
-const inBoot = cells(boot);
-check(inBoot.length === 1 && want(inBoot[0], ["vc-cell--xl"]), `the loading screen shows the cell at vc-cell--xl next to the name (${JSON.stringify(inBoot)})`);
-check(!/class="brand-mark"/.test(html), "the former logo (brand-mark) is gone from the page");
+const icons = (markup) => [...markup.matchAll(/<span class="(vc-icon vc-icon--[a-z0-9-]+[^"]*)"( aria-hidden="true")?><\/span>/g)].map((m) => ({ classes: m[1].split(/\s+/), hidden: !!m[2] }));
+const want = (c, extra = []) => c.hidden && [ "vc-icon", `vc-icon--${PAGE_ICON.icon}`, ...extra].every((x) => c.classes.includes(x)) && c.classes.length === 2 + extra.length;
+const inBrand = icons(brand);
+check(inBrand.length === 1 && want(inBrand[0]), `the band's brand shows vc-icon--${PAGE_ICON.icon}, hidden from screen readers (${JSON.stringify(inBrand)})`);
+check(new RegExp(`<\\/span>${NAME}<\\/span>$`).test(brand), `the band keeps the name "${NAME}" beside the icon`);
+const inBoot = icons(section(/<p class="boot-brand">[\s\S]*?<\/p>/));
+check(inBoot.length === 1 && want(inBoot[0], ["vc-icon--xl"]) && boot.includes(NAME), `the loading screen shows the icon at vc-icon--xl next to the name (${JSON.stringify(inBoot)})`);
+check(!/\bvc-cell\b|class="brand-mark"/.test(html), "the 1.x hexagon cell and the former logo are gone from the page");
 
 // The website's card, when its checkout sits next to this repository.
 const site = ["VIP", "vip"].map((d) => path.resolve(APP_ROOT, "..", d, "data", "prototypes.js")).find((f) => existsSync(f));

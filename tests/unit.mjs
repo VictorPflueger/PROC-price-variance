@@ -13,7 +13,9 @@
 //            (RFC 4180 quoting, a byte order mark, CRLF), and the audit export of a run valid against
 //            AuditExport, with planted faults each refused
 //   story    Play's pace and the person's turn, on every decision path of the six cases: every step
-//            reads for 7 to 14 seconds, and a step says whose turn it is exactly when it waits
+//            has a short claim with its figure, a caption and a source, and a step says whose turn it is exactly when it waits
+//   cap      the live dialog's budget cap holds for its own run: a stopped run that finishes after a new
+//            one has started cannot lift the new run's cap, and the €3 limit comes back after the last run
 // Usage: node tests/unit.mjs              (all groups)
 //        node tests/unit.mjs static       (only these groups)
 import assert from "node:assert/strict";
@@ -22,7 +24,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { APP_ROOT, ONLY } from "./lib/harness.mjs";
 
-const GROUPS = ["stream", "cost", "format", "schema", "static", "tools", "exports", "story"];
+const GROUPS = ["stream", "cost", "format", "schema", "static", "tools", "exports", "story", "cap"];
 const chosen = ONLY.length ? ONLY : GROUPS;
 const unknown = chosen.filter((g) => !GROUPS.includes(g));
 if (unknown.length) { console.error(`Unknown group(s): ${unknown.join(", ")}. Groups: ${GROUPS.join(", ")}`); process.exit(2); }
@@ -258,36 +260,19 @@ if (chosen.includes("static")) {
   check("static", "no script, style, font or module from a third party in js/, css/ and data/", outside.length === 0, outside.join("; "));
   const viciCss = read("vici/dist/vici.min.css");
   check("static", "Vici's stylesheet loads its fonts from vici/ itself", ![...viciCss.matchAll(/url\(\s*["']?([^"')]+)/g)].some((m) => /^(?:[a-z]+:)?\/\//i.test(m[1])));
-  const { STORAGE } = await mod("js/config.js");
-  check("static", "every storage key in js/config.js starts with pv.", Object.values(STORAGE).length >= 5 && Object.values(STORAGE).every((k) => k.startsWith("pv.")), JSON.stringify(STORAGE));
-  const calls = [];
-  for (const f of walk("js")) {
-    const text = read(f);
-    for (const m of text.matchAll(/\b(?:localStorage|sessionStorage)\s*\.\s*(getItem|setItem|removeItem)\(\s*([^,)]+)/g)) calls.push({ f, text, key: m[2].trim(), method: m[1] });
-    if (/\b(?:localStorage|sessionStorage)\s*\[|\b(?:localStorage|sessionStorage)\.(?!getItem|setItem|removeItem|key\(|length)\w+\s*=/.test(text)) calls.push({ f, text, key: "a key set without getItem/setItem", method: "set" });
-  }
-  // Allowed besides a STORAGE key and Vici's vc-theme: reading every key by its index (Diagnostics
-  // looks for a stray API key), and a helper's key parameter when every call of the helper, in any
-  // module, passes a STORAGE key.
-  const jsTexts = walk("js").map((g) => read(g));
-  const helperOk = (text, param, texts) => {
-    const helpers = [...text.matchAll(new RegExp(`function\\s+(\\w+)\\(\\s*${param}\\b`, "g"))].map((m) => m[1]);
-    const args = texts.flatMap((t) => helpers.flatMap((name) => [...t.matchAll(new RegExp(`\\b${name}\\(([^,)]*)`, "g"))].map((m) => m[1].trim()))).filter((a) => a !== param);
-    return helpers.length > 0 && args.length > 0 && args.every((a) => /^STORAGE\.\w+$/.test(a));
-  };
-  const allowed = ({ text, key, method }, texts = jsTexts) => /^STORAGE\.\w+$/.test(key) || key === '"vc-theme"' || key === "'vc-theme'"
-    || (method === "getItem" && /^(?:localStorage|sessionStorage)\.key\(/.test(key))
-    || (/^\w+$/.test(key) && helperOk(text, key, texts));
-  const strays = calls.filter((c) => !allowed(c));
-  check("static", "every storage call in js/ uses a key from STORAGE or Vici's vc-theme", calls.length >= 4 && strays.length === 0, strays.map((c) => `${c.f}: ${c.key}`).join("; "));
-  // The rule must be able to fail: a helper called with a key of its own, a literal key, a write by index.
-  const planted = "function store(key, v) { try { sessionStorage.setItem(key, v); } catch {} }\nstore(STORAGE.speed, 1);\nstore(\"rh.speed\", 2);";
-  check("static", "the storage rule catches a planted helper call, a literal key and a write by index",
-    !allowed({ text: planted, key: "key", method: "setItem" }, [...jsTexts, planted]) && !allowed({ text: "", key: '"rh.speed"', method: "setItem" }) && !allowed({ text: "", key: "localStorage.key(0)", method: "setItem" }));
+  // Vici 2.0: nothing is kept. No module of the app calls browser storage; the key is one variable of
+  // js/keystore.js. The rule must be able to fail, so it runs on a planted call first.
+  const storageCalls = (text) => [...text.matchAll(/\b(?:localStorage|sessionStorage|indexedDB|document\.cookie)\b/g)].length;
+  check("static", "the storage rule catches a planted session storage call", storageCalls("try { sessionStorage.setItem(\"pv.speed\", 1); } catch {}") === 1);
+  const storers = walk("js").filter((f) => storageCalls(read(f).replace(/\/\/[^\n]*/g, "")) > 0);
+  check("static", "no module in js/ calls browser storage or sets a cookie", walk("js").length >= 10 && !storers.length, storers.join(", "));
+  const config = await mod("js/config.js");
+  check("static", "js/config.js lists no storage keys", !("STORAGE" in config));
+  const keystore = read("js/keystore.js");
+  check("static", "the key is held in one variable of js/keystore.js and forgotten on reload", /^let held = null;$/m.test(keystore) && /held = null;/.test(keystore.slice(keystore.indexOf("forgetKey"))));
   const viciJs = read("vici/dist/vici.js");
   const viciKeys = [...viciJs.matchAll(/storage(?:Get|Set)\(\s*([^,)]+)/g)].map((m) => m[1].trim()).filter((k) => k !== "key");
   check("static", "Vici's script stores only vc-theme", /STORAGE_KEY = 'vc-theme'/.test(viciJs) && viciKeys.every((k) => k === "STORAGE_KEY"), viciKeys.join(", "));
-  check("static", "the key's storage is this tab's session storage, under pv.anthropic.key", STORAGE.apiKey === "pv.anthropic.key" && /sessionStorage\.setItem\(STORAGE\.apiKey/.test(read("js/keystore.js")) && !/localStorage[^\n]*STORAGE\.apiKey/.test(read("js/keystore.js")));
 }
 
 // ---- exports: AC-16 ---------------------------------------------------------------------------------
@@ -393,16 +378,48 @@ if (chosen.includes("story")) {
         const v = story({ world: WORLD, scenario: sc, run: digest(all.slice(0, n)), params: DEFAULTS });
         views += 1;
         for (const st of v.steps) {
-          if (!(st.read >= 7000 && st.read <= 14000)) slow.push(`${sc.short} ${st.id} ${st.read}`);
+          // Vici 2.0: a claim of 56 characters at most with its figure inside it, a turn of 75 at most,
+          // and both exhibits captioned and sourced.
+          const c = st.claim;
+          if (!(c && c.text.length >= 10 && c.text.length <= 56 && (c.mark === null || c.text.includes(c.mark)) && st.caption && st.source && st.title && (st.turn === null || st.turn.length <= 75))) slow.push(`${sc.short} ${st.id} ${JSON.stringify(c)} turn=${st.turn}`);
           if (st.waits !== (typeof st.turn === "string" && st.turn.length > 20)) wrong.push(`${sc.short} ${st.id} waits=${st.waits} turn=${st.turn}`);
         }
       }
     }
   }
-  check("story", `every step of ${views} views of the six cases reads for 7 to 14 seconds`, views > 500 && !slow.length, slow.slice(0, 3).join("; "));
+  check("story", `every step of ${views} views of the six cases has a claim of 56 characters at most, a short turn, a caption and a source`, views > 500 && !slow.length, slow.slice(0, 3).join("; "));
   check("story", "a step says whose turn it is exactly when it waits for the person", !wrong.length, wrong.slice(0, 3).join("; "));
   const tip = story({ world: WORLD, scenario: SCENARIOS[0], run: digest([]), params: DEFAULTS });
   check("story", "before anything has run, no step waits and none says it is your turn", tip.steps.every((st) => !st.waits && st.turn === null));
+}
+
+if (chosen.includes("cap")) {
+  // Two live runs back to back, with a fetch that never answers until aborted: the second run's cap must
+  // survive the first run ending late, and the agent's own limit returns once the last run ends.
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = (url, opts = {}) => new Promise((_, rej) => opts.signal?.addEventListener("abort", () => rej(Object.assign(new Error("aborted"), { name: "AbortError" }))));
+  try {
+    const { AGENT } = await import(pathToFileURL(path.join(APP_ROOT, "js/config.js")).href);
+    const { startAgent } = await import(pathToFileURL(path.join(APP_ROOT, "js/live.js")).href);
+    const base = AGENT.budgetEur;
+    const ended = [];
+    const start = (capEur, name) => startAgent({ world: { po_line: [], material: [] }, fx: { currencies: {} }, params: {}, scenario: { id: "cap", seed: "tip" }, modelId: undefined, capEur, onEnd: () => ended.push(name) });
+    const settle = () => new Promise((r) => setTimeout(r, 50));
+    const first = start(0.5, "first");
+    check("cap", "a run's cap replaces the €3 limit", AGENT.budgetEur === 0.5, AGENT.budgetEur);
+    const second = start(1, "second");
+    check("cap", "a new run takes its own cap, not the lower cap of the run before it", AGENT.budgetEur === 1, AGENT.budgetEur);
+    first.abort("stopped");
+    await settle();
+    check("cap", "the stopped run ending late leaves the new run's cap in place", ended.includes("first") && AGENT.budgetEur === 1, `${ended} ${AGENT.budgetEur}`);
+    second.abort("stopped");
+    await settle();
+    check("cap", "the agent's own limit comes back after the last run", ended.includes("second") && AGENT.budgetEur === base && base === 3, AGENT.budgetEur);
+    const capped = start(9, "high");
+    check("cap", "a cap above €3 stays at €3", AGENT.budgetEur === 3, AGENT.budgetEur);
+    capped.abort("stopped");
+    await settle();
+  } finally { globalThis.fetch = realFetch; }
 }
 
 for (const f of failures) console.log(`FAIL  ${f}`);

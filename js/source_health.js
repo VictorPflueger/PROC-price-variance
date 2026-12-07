@@ -1,20 +1,20 @@
-// Memory of data sources that failed in this browser session, so open_ecb_rate can skip a blocked
-// source at once and the analysis keeps its bundled rates. Diagnostics writes here too.
+// Memory of data sources that failed while this page is open, so open_ecb_rate can skip a blocked
+// source at once and the analysis keeps its bundled rates. It lives in this module's memory only (Vici:
+// Nothing is kept), so a reload starts afresh.
 //
 // Only failures that say something about the source are remembered: a network, CORS or timeout
 // failure, or a server error (5xx). A 4xx caused by the tool's own input (an unknown date, say) is a
 // tool error, not a broken source. A remembered failure expires after FAIL_TTL_MS, so one bad moment
 // in a rehearsal cannot silently remove a source from the show.
 
-import { STORAGE } from "./config.js";
-
 export const FAIL_TTL_MS = 10 * 60 * 1000;
 
+let held = {};
 function read() {
-  try { return JSON.parse(sessionStorage.getItem(STORAGE.diagnostics) || "{}"); } catch { return {}; }
+  return { ...held };
 }
 function write(m) {
-  try { sessionStorage.setItem(STORAGE.diagnostics, JSON.stringify(m)); } catch { /* storage unavailable */ }
+  held = m;
 }
 
 /** Remember a source result (status: "pass" | "fail" | "warn"), with where it came from. */
