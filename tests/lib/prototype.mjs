@@ -31,10 +31,10 @@ export const COLOUR_PAIRS = [
   ["Gap chart: the best price's line", "text", "bg-subtle", "mark"],
   ["Gap chart: the unexplained part (the point)", "data-point", "bg-subtle", "mark"],
   ["Gap chart: a price up to the best price", "data-rest", "bg-subtle", "mark"],
-  ["Options: the agent's recommendation, its rule", "info-solid", "bg", "mark"],
+  ["The agent's sparkle beside its words and drafts", "info-solid", "bg", "mark"],
   ["Options: the agent's Recommended tag", "info-text", "info-bg", "text"],
   ["Options and drafts: your decision on the selection", "text", "surface-selected", "text"],
-  ["Options and drafts: your decision's rule", "accent", "surface-selected", "mark"],
+  ["Drafts: your approved draft's frame", "accent", "surface-selected", "mark"],
   ["Drafts: the agent's frame", "info-solid", "bg", "mark"]
 ];
 
@@ -45,7 +45,7 @@ export const COLOUR_PAIRS = [
 export const SEPARATIONS = [
   ["Gap chart: unexplained (the point) against the rest", "data-point", "data-rest"],
   ["Gap chart: unexplained against the best price's line", "data-point", "text"],
-  ["Options: the agent's rule against your decision's rule", "info-solid", "accent"]
+  ["Drafts: the agent's frame against your approved draft's frame", "info-solid", "accent"]
 ];
 
 /**

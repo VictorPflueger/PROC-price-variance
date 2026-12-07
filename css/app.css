@@ -115,10 +115,8 @@ body:is([data-step="compare"], [data-step="gap"], [data-step="decide"]) .vc-scre
 .option-more { font-size: var(--vc-font-size-sm); }
 .option-more summary { width: fit-content; color: var(--vc-text-muted); cursor: pointer; min-height: 24px; line-height: 24px; }
 .option-more p { margin: var(--vc-space-1) 0 0; white-space: normal; }
-/* The agent's recommendation: a rule in its info colour along the row. Your decision: ink on the selection. */
-.option[data-recommended="true"] > th { box-shadow: inset 3px 0 0 var(--vc-info-solid); }
+/* The agent's recommendation carries its tag; your decision is the selection's surface and the row's state. */
 .option[data-status="approved"] > * { background: var(--vc-surface-selected); }
-.option[data-status="approved"] > th { box-shadow: inset 3px 0 0 var(--vc-accent); }
 .option:is([data-status="closed"], [data-status="rejected"]) :is(.option-title, td) { color: var(--vc-text-muted); font-weight: var(--vc-weight-regular); }
 .option-act { text-align: end; }
 .option-state { display: inline-flex; align-items: center; gap: var(--vc-space-1); font-weight: var(--vc-weight-semibold); }
@@ -192,9 +190,9 @@ body:is([data-step="compare"], [data-step="gap"], [data-step="decide"]) .vc-scre
 @media (max-height: 820px) and (min-width: 1000px) {
   .vc-screen__head { padding-block: var(--vc-space-2); }
   .vc-screen__head .vc-claim { margin-bottom: var(--vc-space-1); }
-  .head-actions { margin-top: var(--vc-space-2); }
-  .vc-screen__body { padding-block: var(--vc-space-2) var(--vc-space-3); }
-  .vc-turn { padding-block: var(--vc-space-3); }
+  .head-actions { margin-top: var(--vc-space-1); row-gap: var(--vc-space-1); }
+  .vc-screen__body { padding-block: var(--vc-space-2); }
+  .vc-turn { padding-block: var(--vc-space-2); }
   .bars { gap: var(--vc-space-1); }
   .options :is(th, td) { padding-block: var(--vc-space-1); }
   .options thead th { padding-block: var(--vc-space-hair); }

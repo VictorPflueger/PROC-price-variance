@@ -199,7 +199,7 @@ export function story({ world, scenario, run, mode = "simulation", params = DEFA
       : !drafts.length ? claim("The agent drafts what your decision allows")
         : open ? claim(`${plural(open, "draft")} ${open === 1 ? "waits" : "wait"} for your approval`, plural(open, "draft"))
           : claim(`${approvedN} of ${plural(drafts.length, "draft")} approved, nothing sent`, `${approvedN} of ${plural(drafts.length, "draft")}`),
-    title: none ? "No drafts: there was nothing to decide" : !decided ? "Drafts follow your decision" : !drafts.length ? "Drafting…" : open ? `${plural(drafts.length, "draft")} ${drafts.length === 1 ? "waits" : "wait"} for your approval` : `${drafts.filter((d) => d.status === "approved").length} of ${plural(drafts.length, "draft")} approved, nothing sent`,
+    title: none ? "No drafts: there was nothing to decide" : !decided ? "Drafts follow your decision" : !drafts.length ? "Drafting…" : open ? "What the agent drafted from your decision" : `${drafts.filter((d) => d.status === "approved").length} of ${plural(drafts.length, "draft")} approved, nothing sent`,
     lead: none ? "The agent drafts only what a decision allows, so this case ends with its finding." : !decided ? "Approve an option in step 4, and the agent drafts what it allows." : "The agent drafts only what your decision allows. Approving clears a draft for a person to send; nothing leaves this page.",
     stage: decided ? { kind: "drafts", drafts, outcome: run.report ? `Report filed: ${decided.id === "accept" ? "the gap accepted with its reason" : `${say(decided.title).replace(/^./, (c) => c.toLowerCase())}, approved`}. Nothing was sent.` : null } : { kind: "empty", text: none ? "Nothing to draft in this case." : "No drafts yet." }
   });

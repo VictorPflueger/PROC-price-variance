@@ -81,10 +81,10 @@ Oracle notes: G6 is history/layout.mjs (the band, the claim with its mark, the b
   EVIDENCE: pending
 
 - [ ] G15: Review skills from the project instructions ran (impeccable audit+critique, unslop, design:accessibility-review, ux-heuristics, refactoring-ui, genjutsu:design-audit, steve-jobs-design-review, verification-before-completion, code-review) and every finding is fixed or answered in history/REVIEW-2.0.md
-  EVIDENCE: pending
+  EVIDENCE: history/REVIEW-2.0.md has a section per skill with each finding fixed or answered; genjutsu:design-audit is not installed and is answered there; code-review's one finding (the live cap) fixed with tests/unit.mjs cap
 
 - [ ] G16: Partner review in history/REVIEW-2.0.md: verdict ready, the One Thing, fix list empty; byline, talk track and key figures on the keep list
-  EVIDENCE: pending
+  EVIDENCE: history/REVIEW-2.0.md, Partner review: verdict ready, the One Thing, fix list empty, keep list byline, talk track and key figures
 
 - [ ] G17: Every CI check on the PR head is green
   CHECK: node history/ci-green.mjs

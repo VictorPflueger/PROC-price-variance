@@ -14,6 +14,8 @@
 //            AuditExport, with planted faults each refused
 //   story    Play's pace and the person's turn, on every decision path of the six cases: every step
 //            has a short claim with its figure, a caption and a source, and a step says whose turn it is exactly when it waits
+//   cap      the live dialog's budget cap holds for its own run: a stopped run that finishes after a new
+//            one has started cannot lift the new run's cap, and the €3 limit comes back after the last run
 // Usage: node tests/unit.mjs              (all groups)
 //        node tests/unit.mjs static       (only these groups)
 import assert from "node:assert/strict";
@@ -22,7 +24,7 @@ import path from "node:path";
 import { pathToFileURL } from "node:url";
 import { APP_ROOT, ONLY } from "./lib/harness.mjs";
 
-const GROUPS = ["stream", "cost", "format", "schema", "static", "tools", "exports", "story"];
+const GROUPS = ["stream", "cost", "format", "schema", "static", "tools", "exports", "story", "cap"];
 const chosen = ONLY.length ? ONLY : GROUPS;
 const unknown = chosen.filter((g) => !GROUPS.includes(g));
 if (unknown.length) { console.error(`Unknown group(s): ${unknown.join(", ")}. Groups: ${GROUPS.join(", ")}`); process.exit(2); }
@@ -389,6 +391,35 @@ if (chosen.includes("story")) {
   check("story", "a step says whose turn it is exactly when it waits for the person", !wrong.length, wrong.slice(0, 3).join("; "));
   const tip = story({ world: WORLD, scenario: SCENARIOS[0], run: digest([]), params: DEFAULTS });
   check("story", "before anything has run, no step waits and none says it is your turn", tip.steps.every((st) => !st.waits && st.turn === null));
+}
+
+if (chosen.includes("cap")) {
+  // Two live runs back to back, with a fetch that never answers until aborted: the second run's cap must
+  // survive the first run ending late, and the agent's own limit returns once the last run ends.
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = (url, opts = {}) => new Promise((_, rej) => opts.signal?.addEventListener("abort", () => rej(Object.assign(new Error("aborted"), { name: "AbortError" }))));
+  try {
+    const { AGENT } = await import(pathToFileURL(path.join(APP_ROOT, "js/config.js")).href);
+    const { startAgent } = await import(pathToFileURL(path.join(APP_ROOT, "js/live.js")).href);
+    const base = AGENT.budgetEur;
+    const ended = [];
+    const start = (capEur, name) => startAgent({ world: { po_line: [], material: [] }, fx: { currencies: {} }, params: {}, scenario: { id: "cap", seed: "tip" }, modelId: undefined, capEur, onEnd: () => ended.push(name) });
+    const settle = () => new Promise((r) => setTimeout(r, 50));
+    const first = start(0.5, "first");
+    check("cap", "a run's cap replaces the €3 limit", AGENT.budgetEur === 0.5, AGENT.budgetEur);
+    const second = start(1, "second");
+    check("cap", "a new run takes its own cap, not the lower cap of the run before it", AGENT.budgetEur === 1, AGENT.budgetEur);
+    first.abort("stopped");
+    await settle();
+    check("cap", "the stopped run ending late leaves the new run's cap in place", ended.includes("first") && AGENT.budgetEur === 1, `${ended} ${AGENT.budgetEur}`);
+    second.abort("stopped");
+    await settle();
+    check("cap", "the agent's own limit comes back after the last run", ended.includes("second") && AGENT.budgetEur === base && base === 3, AGENT.budgetEur);
+    const capped = start(9, "high");
+    check("cap", "a cap above €3 stays at €3", AGENT.budgetEur === 3, AGENT.budgetEur);
+    capped.abort("stopped");
+    await settle();
+  } finally { globalThis.fetch = realFetch; }
 }
 
 for (const f of failures) console.log(`FAIL  ${f}`);

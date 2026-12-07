@@ -18,14 +18,19 @@ export async function checkKey(key) {
   return { ok: false, error: `Anthropic answered ${r.status}: ${r.error?.message || r.error?.type || "unknown error"}.` };
 }
 
+/** The agent's own limit per run, as config.js sets it, read once: a run's cap never becomes the default. */
+const BASE_CAP = AGENT.budgetEur;
+let latest = 0;
+
 /**
  * Starts the agent on the case's tip; onEnd runs when it stops for any reason. capEur, the dialog's budget
- * cap, replaces the agent's €3 limit for this run (at most €3): the agent reads its limit from AGENT.
+ * cap, replaces the agent's €3 limit for this run (at most €3): the agent reads its limit from AGENT. Only
+ * the latest run puts the limit back, so a stopped run finishing late cannot lift a new run's cap.
  */
 export function startAgent({ world, fx, params, scenario, modelId, capEur, onEnd }) {
-  const limit = AGENT.budgetEur;
-  if (Number.isFinite(capEur) && capEur > 0) AGENT.budgetEur = Math.min(capEur, limit);
+  const me = ++latest;
+  AGENT.budgetEur = Number.isFinite(capEur) && capEur > 0 ? Math.min(capEur, BASE_CAP) : BASE_CAP;
   const agent = createLiveAgent({ getWorld: () => world, getFx: () => fx, getParams: () => params, onKeyRejected: () => forgetKey() });
-  agent.run({ entry: "scenario", scenario, modelId }).finally(() => { AGENT.budgetEur = limit; onEnd?.(); });
+  agent.run({ entry: "scenario", scenario, modelId }).finally(() => { if (me === latest) AGENT.budgetEur = BASE_CAP; onEnd?.(); });
   return { abort: (reason) => agent.abort(reason), isActive: () => agent.isActive() };
 }
