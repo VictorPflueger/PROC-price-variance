@@ -185,7 +185,7 @@ function kpis(view, run) {
     shell.setKpi("Session cost", { label: "Session cost", value: money(run.cost?.eur || 0), note: `measured, ${modelName(S.model)}` });
   } else {
     const est = estimates.get(S.scenario.id);
-    shell.setKpi("Session cost", { label: "A live run would cost", value: est ? `≈ ${money(est.sonnet.eur)}` : "…", note: "this replay: €0" });
+    shell.setKpi("Session cost", { label: "Session cost", value: est ? `≈ ${money(est.sonnet.eur)}` : "…", note: "a live run; this replay: €0" });
   }
 }
 

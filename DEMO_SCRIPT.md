@@ -20,7 +20,7 @@
 
 ## The five minutes
 
-The same script as the guide's last chapter, *How to present*. Nothing moves by itself, so each step keeps its minute: the bar at the foot says what comes next and holds the one button to press, **Next** or, where you decide, **Your turn**. → or a clicker presses Next, ← goes back.
+The same script as the guide's last chapter, *How to present*. Nothing moves by itself, so each step keeps its minute: the bar at the foot, **Your turn**, says what comes next and holds the one button to press: Next, or your decision. → or a clicker presses Next, ← goes back.
 
 1. **The tip: a buyer's hunch. Point at the four figures.** Close the guide with Start. (1 min)
    “The gap's worth and width, your time to decide, and what the agent costs live.”
@@ -28,7 +28,7 @@ The same script as the guide's last chapter, *How to present*. Nothing moves by 
    “Birmingham's £6.20 per 100 looks cheap. In euros, delivered, it's €7.56.”
 3. **The gap. Press Next: The gap.** Point at the line of the best price through every bar. (1 min)
    “Lyon pays €9.80, the contract €6.90: €14,146 a year no reason explains.”
-4. **Your decision. Press Approve on the recommended option.** The bar says **Your turn**; the first figure falls to €1,644 and the clock stops. (1 min)
+4. **Your decision. Press Approve on the recommended option.** The first figure falls to €1,644 and the clock stops. (1 min)
    “Savings of €12,501 a year, the first after 30 days. Watch the first figure fall.”
 5. **The drafts. Press Next: The drafts, then Approve both.** Then open the decision log. (1 min)
    “The agent writes them. Nothing leaves without a person's approval.”

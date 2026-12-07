@@ -56,34 +56,38 @@ export const SEPARATIONS = [
  */
 export async function hexagonTour(page, visit) {
   await page.waitForSelector('html[data-boot="ready"]', { timeout: 20000 });
-  await page.waitForSelector("#guide[open]", { timeout: 10000 });
-  await visit("start screen with the guide");
+  await page.waitForSelector("dialog.vc-guide[open]", { timeout: 10000 });
+  await visit("the guide, opened on start");
+  await page.click("dialog.vc-guide .vc-guide__rail .vc-step__button >> nth=-1");
+  await visit("the guide's talk track");
   await page.keyboard.press("Escape");
-  for (const [n, name] of [[1, "the tip"], [2, "like for like"], [3, "the gap"], [4, "your decision"]]) {
-    await page.keyboard.press(String(n));
-    await visit(`step ${n}: ${name}`);
+  await page.waitForFunction(() => !document.querySelector("dialog.vc-guide")?.open, null, { timeout: 5000 }).catch(() => {});
+  for (const [i, name] of ["the tip", "like for like", "the gap", "your decision"].entries()) {
+    await page.click(`#steps .vc-step:nth-child(${i + 1}) .vc-step__button`);
+    await visit(`step ${i + 1}: ${name}`);
   }
-  await page.click(".option[data-recommended='true'] .option-approve");
+  await page.evaluate(() => document.querySelectorAll(".option-more").forEach((d) => { d.open = true; }));
+  await visit("step 4: what each option leaves, open");
+  await page.click("#move #approve-recommended");
   await visit("step 4: decided");
-  await page.keyboard.press("5");
+  await page.click("#move #go");
   // The recommended option in the gloves case allows two drafts; both are written before any is decided.
   await page.waitForFunction(() => document.querySelectorAll(".draft-actions").length >= 2, null, { timeout: 15000 });
   await visit("step 5: the drafts");
-  const approve = page.locator(".draft-actions .vc-button:not(.vc-button--ghost)");
-  for (let k = 0; k < 4 && await approve.count(); k++) {
-    const left = await approve.count();
-    await approve.first().click();
-    await page.waitForFunction((n) => document.querySelectorAll(".draft-actions .vc-button:not(.vc-button--ghost)").length < n, left);
-  }
-  await visit("step 5: drafts decided");
+  await page.click("#move #approve-all");
+  await page.waitForFunction(() => document.querySelector("#move-title")?.textContent.trim() === "Done", null, { timeout: 15000 });
+  await page.evaluate(() => document.querySelectorAll("#story details").forEach((d) => { d.open = true; }));
+  await visit("the end, the decision log open");
   await page.click("#case-button");
   await visit("the case menu");
-  await page.click('#case-menu [data-case="SC-CONSULT"]');
-  await page.keyboard.press("2");
+  await page.locator("#case-menu .vc-menu__item", { hasText: "SAP finance consultants" }).click();
+  await page.waitForSelector('#steps .vc-step[data-step="compare"] .vc-step__button:not([disabled])', { timeout: 15000 });
+  await page.click('#steps .vc-step[data-step="compare"] .vc-step__button');
+  await page.waitForSelector("#move #same", { timeout: 15000 });
   await visit("the consultants' confirmation");
-  await page.click("#start");
-  await page.waitForSelector("#start-dialog[open]", { timeout: 5000 });
-  await visit("Start agent: simulation or live");
+  await page.click("#run-live");
+  await page.waitForSelector("#live[open]", { timeout: 5000 });
+  await visit("the live-run dialog");
   await page.keyboard.press("Escape");
 }
 

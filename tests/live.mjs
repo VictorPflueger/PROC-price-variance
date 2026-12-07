@@ -3,14 +3,15 @@
 // the sixteen strict tools, assistant turns echoed unchanged, every tool_use answered). The tools run for
 // real in the browser. The agent, its guardrails and its caps are 1.0.0's files (tests/fingerprint.mjs);
 // tests/engine.mjs checks the guardrails in Node. This suite checks what the presenter makes of a run:
-//   happy   Start agent asks simulation or live, with the AI notice; the key is checked once; LIVE in the
-//           header, the notice beside Start agent while it runs, the agent's words marked live; the steps
-//           unlock as the agent reaches them and the page follows it; the engine's figures on the tiles;
+//   happy   Run it live opens Vici's live dialog: the AI notice, every model, the cap, the estimate, start
+//           disabled until the box is ticked; the key is checked once; LIVE in the band, the notice beside
+//           Run it live, the agent's words marked live; the steps unlock as the agent reaches them and the
+//           bar offers to go there, but the page never moves by itself; the engine's figures on the tiles;
 //           the person approves the option and both drafts; the outcome, the decision log, the measured
-//           session cost (usage × price, in euros); the key never in localStorage, the field emptied
+//           session cost (usage × price, in euros); the key in no browser storage, the field emptied
 //   key     a malformed key is refused before any request; a key Anthropic rejects (401) says so and starts
-//           nothing; Run the simulation goes back to SIMULATION
-//   stop    Stop the live run ends it and says so; another case opens in the simulation
+//           nothing; closing the dialog leaves SIMULATION
+//   stop    Stop the live run in the bar ends it and says so; another case opens in the simulation
 //   caps    never a 41st model call, and the page says the step limit stopped the run; no call once €3 is
 //           spent, and the page says the cost cap stopped it
 //   offline api.anthropic.com unreachable mid-run: the page says so in its own words (no Diagnostics)
@@ -89,18 +90,25 @@ async function newPage(fake, { models = 200, offline = false } = {}) {
   return { context, page, log };
 }
 
-/** Start agent → Live run: the key, then Check key and start. */
+/** Run it live: the key, the box ticked, then Start the live run. */
 async function startLive(page, key = MOCK_KEY) {
-  await page.click("#start");
-  await page.waitForSelector("#start-dialog[open]");
+  await page.click("#run-live");
+  await page.waitForSelector("#live[open]");
   await page.fill("#live-key", key);
+  await page.check("#live-ack");
   await page.click("#live-start");
 }
+const step = (page) => page.evaluate(() => document.querySelector("#steps .vc-step--current")?.dataset.step);
+const value = (page, id) => page.evaluate((i) => {
+  const v = document.querySelector(`#${i} .vc-stat__value`).cloneNode(true);
+  v.querySelectorAll(".vc-stat__was").forEach((x) => x.remove());
+  return v.textContent.replace(/\s+/g, " ").trim();
+}, id);
 const mode = (page) => page.$eval("#mode-text", (e) => e.textContent);
 const steps = (page) => page.$$eval("#steps .vc-step__button", (bs) => bs.map((b) => (b.disabled ? "-" : "+")).join(""));
 /** The story's alert once the page shows it (the render after the run's end), or "" if it never does. */
 const alertText = (page) => page.waitForFunction(() => { const a = document.getElementById("story-alert"); return !a.hidden && a.textContent.trim() && a.getBoundingClientRect().height > 0 ? a.textContent : null; }, null, { timeout: 5000 }).then((h) => h.jsonValue()).catch(() => "");
-const waitEnded = (page, ms = 60000) => page.waitForFunction(() => document.getElementById("stop").hidden && document.getElementById("mode-text").textContent === "LIVE", null, { timeout: ms });
+const waitEnded = (page, ms = 60000) => page.waitForFunction(() => !document.querySelector("#move #stop") && document.getElementById("mode-text").textContent === "LIVE" && document.getElementById("move").dataset.tone !== "working", null, { timeout: ms });
 
 async function finish(name, t, fake) {
   const csp = await t.page.evaluate(() => window.__csp || []).catch(() => []);
@@ -153,28 +161,36 @@ if (wanted("happy")) {
   const fake = createFakeClaude(script);
   const t = await newPage(fake);
   const { page } = t;
-  await page.click("#start");
-  await page.waitForSelector("#start-dialog[open]");
-  const dialog = await page.$eval("#start-dialog", (d) => d.innerText.replace(/\s+/g, " "));
-  expect("happy", "Start agent asks: the simulation or a live run", /Simulation/.test(dialog) && /Run the simulation/.test(dialog) && /Live run/.test(dialog) && /Check key and start/.test(dialog), dialog.slice(0, 200));
-  expect("happy", "the live card says it is an AI", /You are interacting with an AI system/.test(dialog));
-  const models = await page.$$eval("#live-model option", (os) => os.map((o) => o.textContent));
-  expect("happy", "every model shows what this case would cost", models.length === MODELS.length && models.every((m) => /: about €\d+\.\d\d for this case$/.test(m)), models.join(" | "));
+  await page.click("#run-live");
+  await page.waitForSelector("#live[open]");
+  const dialog = await page.$eval("#live", (d) => d.innerText.replace(/\s+/g, " "));
+  expect("happy", "Run it live opens Vici's live dialog: key, model, cap, the box to tick, the estimate", /Your Anthropic API/.test(dialog) && /Model/.test(dialog) && /Budget cap/.test(dialog) && /I understand/.test(dialog) && /Estimate for this case with Sonnet 5\.5: about €0\.\d\d\./.test(dialog), dialog.slice(0, 300));
+  expect("happy", "the live dialog says it is an AI", /You are interacting with an AI system/.test(dialog));
+  const models = await page.$$eval('#live input[name="live-model"]', (os) => os.map((o) => o.value));
+  expect("happy", "every model can be chosen", models.length === MODELS.length && MODELS.every((m) => models.includes(m.id)), models.join(" | "));
   await page.fill("#live-key", MOCK_KEY);
+  expect("happy", "the start stays disabled until the box is ticked", await page.isDisabled("#live-start"));
+  await page.check("#live-ack");
   await page.click("#live-start");
   await page.waitForFunction(() => document.getElementById("mode-text").textContent === "LIVE", null, { timeout: 15000 });
   expect("happy", "the key is checked once, with Anthropic's free models call", t.log.models === 1, t.log.models);
-  expect("happy", "while it runs: LIVE, Stop, the AI notice beside Start agent, the agent's words marked live", (await page.isVisible("#stop")) && (await page.isVisible(".talk .ai-notice")) && (await page.getAttribute("#mode-tag", "data-mode")) === "live" && (await page.textContent("#agent-note")) === `live, Claude ${SONNET.label}`, await page.textContent("#agent-note"));
+  expect("happy", "while it runs: LIVE, Stop in the bar, the AI notice beside Run it live, the agent's words marked live", (await page.isVisible("#move #stop")) && (await page.isVisible(".live-pick .vc-tag--feature")) && (await page.getAttribute("#mode-tag", "data-mode")) === "live" && (await page.textContent("#agent-note")) === `live, Claude ${SONNET.label}`, await page.textContent("#agent-note"));
   expect("happy", "at the start only the tip is open", (await steps(page)) === "+----", await steps(page));
-  await page.waitForSelector('.option[data-option="H"] .option-approve', { timeout: 30000 });
-  expect("happy", "the page follows the agent to its options", (await page.evaluate(() => document.body.dataset.step)) === "decide");
+  await page.waitForSelector("#move button[id^='go-']:has-text('Go to step 4'), #move button:has-text('Go to step 4')", { timeout: 30000 });
+  expect("happy", "the agent reaches its options, and the page stays where the person is", (await step(page)) === "tip", await step(page));
   expect("happy", "the steps the agent reached are open, the drafts not yet", (await steps(page)) === "++++-", await steps(page));
-  expect("happy", "Unexplained a year is the engine's, from the live comparison", (await page.textContent("#kpi-unexplained-value")) === eur0(a.opportunity), await page.textContent("#kpi-unexplained-value"));
-  expect("happy", "Highest vs best price is the engine's", (await page.textContent("#kpi-highest-value")).replace(/\s/g, " ") === `+${Math.round(a.spread * 100)} %`);
+  await page.click("#move button:has-text('Go to step 4')");
+  await page.waitForSelector('.option[data-option="H"] .option-approve', { timeout: 30000 });
+  expect("happy", "Go to step 4 in the bar opens the decision", (await step(page)) === "decide");
+  await page.waitForSelector('.option[data-option="H"] .option-approve', { timeout: 30000 });
+  expect("happy", "Unexplained a year is the engine's, from the live comparison", (await value(page, "kpi-unexplained")) === eur0(a.opportunity), await value(page, "kpi-unexplained"));
+  expect("happy", "Highest vs best price is the engine's", (await value(page, "kpi-highest")) === `+${Math.round(a.spread * 100)} %`);
   expect("happy", "the agent's words are in plain words", !/\b(EA|3010|30024)\b/.test(await page.textContent("#agent-text")), await page.textContent("#agent-text"));
   await page.click('.option[data-option="H"] .option-approve');
+  await page.waitForSelector("#move button:has-text('Go to step 5')", { timeout: 30000 });
+  expect("happy", "the agent drafts, and the page stays on the decision", (await step(page)) === "decide", await step(page));
+  await page.click("#move button:has-text('Go to step 5')");
   await page.waitForFunction(() => document.querySelectorAll(".draft").length >= 2, null, { timeout: 30000 });
-  expect("happy", "the page follows the agent to the drafts", (await page.evaluate(() => document.body.dataset.step)) === "drafts");
   const shown = await page.$eval(".drafts", (e) => e.innerText);
   expect("happy", "the drafts show names, not codes", /Chroma MRO AG/.test(shown) && /Lyon/.test(shown) && !/\b(EA|3010|30024)\b/.test(shown), shown.slice(0, 300));
   for (let k = 0; k < 2; k++) {
@@ -188,10 +204,12 @@ if (wanted("happy")) {
   const log = await page.$$eval("#log-list li", (els) => els.map((e) => e.textContent.trim()));
   expect("happy", "the decision log has the option and both drafts", log.length === 3 && /You approved “Move Lyon and Duisburg to the contract supplier”$/.test(log[0]) && /You approved the change request$/.test(log[1]) && /You approved the buyer notice$/.test(log[2]), log.join(" | "));
   const cost = fake.requests.reduce((s, _r, i) => s + usageCostUsd(SONNET.id, script[i].usage) * FX_USD_EUR, 0);
-  expect("happy", "Session cost is measured: usage × price, in euros", (await page.textContent("#kpi-cost-value")) === money(cost) && (await page.textContent("#kpi-cost-note")) === `measured, ${SONNET.label}`, `${await page.textContent("#kpi-cost-value")} vs ${money(cost)}`);
-  expect("happy", "the clock stopped at the decision", (await page.getAttribute("#kpi-clock", "data-tone")) === "done");
-  const stored = await page.evaluate(() => ({ local: JSON.stringify(localStorage), field: document.getElementById("live-key").value }));
-  expect("happy", "the key is never in localStorage, and the field is emptied", !/sk-ant-/.test(stored.local) && stored.field === "", stored.local.slice(0, 120));
+  expect("happy", "Session cost is measured: usage × price, in euros", (await value(page, "kpi-cost")) === money(cost) && (await page.textContent("#kpi-cost .vc-stat__note")) === `measured, ${SONNET.label}` && (await page.textContent("#kpi-cost .vc-stat__label")) === "Session cost", `${await value(page, "kpi-cost")} vs ${money(cost)}`);
+  const clock = await value(page, "kpi-clock");
+  await page.waitForTimeout(1200);
+  expect("happy", "the clock stopped at the decision", (await value(page, "kpi-clock")) === clock, clock);
+  const stored = await page.evaluate(() => ({ all: JSON.stringify({ ...localStorage }) + JSON.stringify({ ...sessionStorage }) + document.cookie, field: document.getElementById("live-key").value }));
+  expect("happy", "the key is in no browser storage and no cookie, and the field is emptied", !/sk-ant-/.test(stored.all) && stored.field === "", stored.all.slice(0, 160));
   await finish("happy", t, fake);
 }
 
@@ -199,16 +217,19 @@ if (wanted("happy")) {
 if (wanted("key")) {
   const fake = createFakeClaude([]);
   const t = await newPage(fake, { models: 401 });
-  await startLive(t.page, "not-a-key");
-  await t.page.waitForFunction(() => document.getElementById("live-msg").textContent.length > 0);
-  expect("key", "a malformed key is refused before any request", /starts with sk-ant-/.test(await t.page.textContent("#live-msg")) && t.log.models === 0, await t.page.textContent("#live-msg"));
+  await t.page.click("#run-live");
+  await t.page.waitForSelector("#live[open]");
+  await t.page.fill("#live-key", "not-a-key");
+  await t.page.check("#live-ack");
+  const said = async () => (await t.page.isVisible("#live-key-error")) ? (await t.page.textContent("#live-key-error")) : "";
+  expect("key", "a malformed key leaves the start disabled and sends nothing", (await t.page.isDisabled("#live-start")) && t.log.models === 0);
   await t.page.fill("#live-key", MOCK_KEY);
   await t.page.click("#live-start");
-  await t.page.waitForFunction(() => /401/.test(document.getElementById("live-msg").textContent), null, { timeout: 10000 });
-  expect("key", "a key Anthropic rejects says so and starts nothing", t.log.models === 1 && t.log.messages === 0 && (await mode(t.page)) === "SIMULATION" && (await t.page.evaluate(() => document.getElementById("start-dialog").open)));
-  await t.page.click("#start-sim");
-  await t.page.waitForFunction(() => !document.getElementById("start-dialog").open);
-  expect("key", "Run the simulation goes back to SIMULATION at the tip", (await mode(t.page)) === "SIMULATION" && (await t.page.evaluate(() => document.body.dataset.step)) === "tip");
+  await t.page.waitForFunction(() => { const e = document.getElementById("live-key-error"); return !e.hidden && e.textContent.length > 0; }, null, { timeout: 10000 });
+  expect("key", "a key Anthropic rejects says so and starts nothing", /key|401|refus|reject/i.test(await said()) && t.log.models === 1 && t.log.messages === 0 && (await mode(t.page)) === "SIMULATION" && (await t.page.evaluate(() => document.getElementById("live").open)), await said());
+  await t.page.keyboard.press("Escape");
+  await t.page.waitForFunction(() => !document.getElementById("live").open);
+  expect("key", "closing the dialog leaves the simulation at the tip", (await mode(t.page)) === "SIMULATION" && (await step(t.page)) === "tip");
   await finish("key", t, null);
 }
 
@@ -221,14 +242,14 @@ if (wanted("stop")) {
   const fake = createFakeClaude(script);
   const t = await newPage(fake);
   await startLive(t.page);
-  await t.page.waitForFunction(() => !document.getElementById("stop").hidden, null, { timeout: 15000 });
+  await t.page.waitForSelector("#move #stop", { timeout: 15000 });
   await t.page.waitForTimeout(800);
-  await t.page.click("#stop");
+  await t.page.click("#move #stop");
   await waitEnded(t.page, 15000);
   const stopped = await alertText(t.page);
-  expect("stop", "Stop ends the run and the page says so", /^The live run stopped\. Stopped by you\.$/.test(stopped), stopped);
+  expect("stop", "Stop ends the run and the page says so", /^The live run stopped\. You stopped the live run\.$/.test(stopped), stopped);
   await t.page.click("#case-button");
-  await t.page.click('#case-menu [data-case="SC-HOSES"]');
+  await t.page.locator("#case-menu .vc-menu__item", { hasText: D.SCENARIOS.find((c) => c.id === "SC-HOSES").seed }).click();
   await t.page.waitForFunction(() => document.getElementById("mode-text").textContent === "SIMULATION");
   expect("stop", "another case opens in the simulation, without the alert", (await t.page.isHidden("#story-alert")) && /Express is not a reason/.test(await t.page.textContent("#case-name")));
   await finish("stop", t, fake);
@@ -264,7 +285,7 @@ if (wanted("caps")) {
     expect("caps", "the test's first call stays under €3 and the second crosses it", first < 3 && total >= 3, `${first} ${total}`);
     expect("caps", "no call starts once €3 is spent", fake.requests.length === 2, fake.requests.length);
     const said = await alertText(t.page);
-    expect("caps", "the page says the cost cap stopped it, and the tile shows what was spent", /^The live run stopped\. Cost cap reached/.test(said) && (await t.page.textContent("#kpi-cost-value")) === money(total), `${said} ${await t.page.textContent("#kpi-cost-value")}`);
+    expect("caps", "the page says the cost cap stopped it, and the tile shows what was spent", /^The live run stopped\. Cost cap reached/.test(said) && (await value(t.page, "kpi-cost")) === money(total), `${said} ${await value(t.page, "kpi-cost")}`);
     await finish("caps-3eur", t, fake);
   }
 }

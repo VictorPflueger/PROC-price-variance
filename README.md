@@ -19,7 +19,7 @@ Top right, each explained in the guide's How it works chapter.
 
 ## The talk track
 
-The guide, *How the prototype works*, opens with the page and ends in the presenter's script; [DEMO_SCRIPT.md](DEMO_SCRIPT.md) adds the questions that come. Nothing moves by itself: the bar at the foot holds the one button to press, **Next** or, where you decide, **Your turn**. Arrow keys, a clicker or the steps in the band also move.
+The guide, *How the prototype works*, opens once per browser tab and ends in the presenter's script; [DEMO_SCRIPT.md](DEMO_SCRIPT.md) adds the questions that come. Nothing moves by itself: the bar at the foot, **Your turn**, holds the one button to press, Next or your decision. Arrow keys, a clicker or the steps in the band also move.
 
 1. **The tip**: the buyer's hunch and every order of the item, as booked.
 2. **Like for like**: one order converted (pack size, currency, freight), then every price in euros per 100, delivered.

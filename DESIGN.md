@@ -7,7 +7,7 @@ On Vici 2.0, Victor's design system, copied unchanged into `vici/`, on the scree
 - **The band.** The name with the trend-down icon of the website's card, SIMULATION or LIVE, the five numbered steps, How it works and the theme toggle.
 - **The head.** The step's claim, one sentence with its figure under the highlighter; one sentence on what the prototype does and that its data is fictional; the case menu and Run it live, with "You are interacting with an AI system" beside it. The four key figures stand top right.
 - **The exhibits.** Left, what the orders show; right, what the agent does with them, its words and the decision log. Each is numbered, makes one point and names its source.
-- **The bar.** At the foot, the one thing to do next: Next with where it leads, or, where you decide, **Your turn** with the decision. During a live run it offers the step the run has reached, and Stop.
+- **The bar.** At the foot, **Your turn**: the one thing to do next, Next with where it leads or the decision. During a live run it offers the step the run has reached, and Stop.
 - **The byline** ends the page.
 
 It reads at 1920 × 1080, fits 1280 × 720 without scrolling, and reflows to one column at 375 px, in both themes, with text at Vici's sizes or larger.

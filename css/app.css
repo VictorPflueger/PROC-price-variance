@@ -113,7 +113,7 @@ body[data-step="decide"] .vc-screen__body { --vc-screen-split: minmax(0, 2fr) mi
 .options td { white-space: nowrap; }
 .option-title { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--vc-space-hair) var(--vc-space-2); font-weight: var(--vc-weight-semibold); line-height: 1.25; }
 .option-more { font-size: var(--vc-font-size-sm); }
-.option-more summary { width: fit-content; color: var(--vc-text-muted); cursor: pointer; }
+.option-more summary { width: fit-content; color: var(--vc-text-muted); cursor: pointer; min-height: 24px; line-height: 24px; }
 .option-more p { margin: var(--vc-space-1) 0 0; white-space: normal; }
 /* The agent's recommendation: a rule in its info colour along the row. Your decision: ink on the selection. */
 .option[data-recommended="true"] > th { box-shadow: inset 3px 0 0 var(--vc-info-solid); }
@@ -154,7 +154,7 @@ body[data-step="decide"] .vc-screen__body { --vc-screen-split: minmax(0, 2fr) mi
 .agent-words { display: grid; gap: var(--vc-space-2); font-size: var(--vc-font-size-sm); }
 .agent-words p { margin: 0; text-wrap: pretty; }
 .log { font-size: var(--vc-font-size-sm); }
-.log > summary { width: fit-content; color: var(--vc-text-muted); cursor: pointer; }
+.log > summary { width: fit-content; color: var(--vc-text-muted); cursor: pointer; min-height: 24px; line-height: 24px; }
 .log ol { display: grid; gap: var(--vc-space-hair); margin: var(--vc-space-1) 0 0; }
 .log time { color: var(--vc-text-muted); font-variant-numeric: tabular-nums; }
 
@@ -190,10 +190,10 @@ body[data-step="decide"] .vc-screen__body { --vc-screen-split: minmax(0, 2fr) mi
 
 /* A 1280 × 720 laptop shared on a call: the head stays compact so the first exhibit and the bar show. */
 @media (max-height: 820px) and (min-width: 1000px) {
-  .vc-screen__head { padding-block: var(--vc-space-3); }
+  .vc-screen__head { padding-block: var(--vc-space-2); }
   .vc-screen__head .vc-claim { margin-bottom: var(--vc-space-1); }
   .head-actions { margin-top: var(--vc-space-2); }
-  .vc-screen__body { padding-block: var(--vc-space-3); }
+  .vc-screen__body { padding-block: var(--vc-space-2) var(--vc-space-3); }
   .vc-turn { padding-block: var(--vc-space-3); }
   .bars { gap: var(--vc-space-1); }
   .options :is(th, td) { padding-block: var(--vc-space-1); }
