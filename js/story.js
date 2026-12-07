@@ -168,7 +168,7 @@ export function story({ world, scenario, run, mode = "simulation", params = DEFA
   // 4 Your decision: the costed options next to accepting the gap.
   const cards = opts ? opts.options.map((o) => ({
     id: o.id, title: say(o.title), risk: say(o.residual_risk), savings: o.savings, oneOff: o.one_off, days: o.days_to_first_saving,
-    residual: o.residual, recommended: o.id === opts.recommended, reasons: o.reasons || null,
+    residual: o.residual, recommended: o.id === opts.recommended, reasons: o.reasons || null, chosen: run.decision?.option_id === o.id ? run.decision.reason || null : null,
     status: run.decision?.option_id === o.id ? "approved" : run.rejected.includes(o.id) ? "rejected" : run.decision ? "closed" : "open"
   })) : [];
   const rec = cards.find((c) => c.recommended);

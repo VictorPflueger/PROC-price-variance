@@ -128,25 +128,29 @@ const STAGES = {
         h("li", {}, h("span", { class: "legend-mark legend-mark--justified" }), "an urgent order with a recorded reason"))];
   },
 
+  // The options as one table, a compact row each, so all of them, accepting the gap included, stand above the
+  // decision bar: the figures line up for comparison, and what an option leaves is one click away.
   options: (s, act) => {
     const accept = s.cards.find((c) => c.id === "accept");
     const select = h("select", { class: "vc-select vc-select--sm", id: "accept-reason", "aria-label": "Reason for accepting the gap", disabled: accept?.status !== "open" },
-      h("option", { value: "" }, "Choose a reason"), ...(accept?.reasons || ACCEPT_REASONS).map((r) => h("option", { value: r }, r.replace(/^./, (c) => c.toUpperCase()))));
-    return [h("ul", { class: "options" }, s.cards.filter((c) => c.id !== "accept").map((c) => h("li", { class: "option", dataset: { option: c.id, status: c.status, recommended: String(c.recommended) } },
-      h("div", { class: "option-text" },
-        h("p", { class: "option-title" }, c.title, c.recommended ? h("span", { class: "vc-tag vc-tag--sm vc-tag--feature" }, icon("sparkle"), "Recommended") : null),
-        c.risk ? h("p", { class: "option-risk" }, c.risk) : null),
-      h("dl", { class: "option-figures vc-tabular" },
-        h("div", {}, h("dt", {}, "Savings a year"), h("dd", {}, eur0(c.savings))),
-        h("div", {}, h("dt", {}, "One-off cost"), h("dd", {}, eur0(c.oneOff))),
-        h("div", {}, h("dt", {}, "First saving"), h("dd", {}, c.days === null || c.days === undefined ? "none" : `after ${c.days} days`))),
-      c.status === "approved" ? h("p", { class: "option-state" }, icon("check"), "Approved")
-        : h("button", { type: "button", class: "vc-button vc-button--secondary vc-button--sm option-approve", disabled: c.status !== "open", onclick: () => act.approve(c.id) }, "Approve")))),
-    accept ? h("div", { class: "option option--accept", dataset: { status: accept.status } },
-      h("div", { class: "option-text" }, h("p", { class: "option-title" }, "Accept the gap"), h("p", { class: "option-risk" }, `Nothing changes; ${eur0(accept.residual)} a year stays unexplained.`)),
-      select,
-      accept.status === "approved" ? h("p", { class: "option-state" }, icon("check"), "Accepted")
-        : h("button", { type: "button", class: "vc-button vc-button--ghost vc-button--sm", disabled: accept.status !== "open", onclick: () => select.value ? act.accept(select.value) : select.focus() }, "Accept")) : null];
+      h("option", { value: "" }, "Choose a reason"), ...(accept?.reasons || ACCEPT_REASONS).map((r) => h("option", { value: r, selected: r === accept?.chosen }, r.replace(/^./, (c) => c.toUpperCase()))));
+    const action = (c, button) => h("td", { class: "option-act" }, c.status === "approved" ? h("span", { class: "option-state" }, icon("check"), c.id === "accept" ? "Accepted" : "Approved") : button);
+    return [h("div", { class: "vc-table-wrap" }, h("table", { class: "vc-table vc-table--compact options" },
+      h("caption", { class: "vc-visually-hidden" }, "The costed options and accepting the gap"),
+      h("thead", {}, h("tr", {}, h("th", { scope: "col" }, "Option"), h("th", { scope: "col", class: "vc-num" }, "Savings a year"), h("th", { scope: "col", class: "vc-num" }, "One-off cost"), h("th", { scope: "col", class: "vc-num" }, "First saving"), h("th", { scope: "col" }, h("span", { class: "vc-visually-hidden" }, "Your decision")))),
+      h("tbody", {},
+        s.cards.filter((c) => c.id !== "accept").map((c) => h("tr", { class: "option", dataset: { option: c.id, status: c.status, recommended: String(c.recommended) } },
+          h("th", { scope: "row" },
+            h("span", { class: "option-title" }, c.title, c.recommended ? h("span", { class: "vc-tag vc-tag--sm vc-tag--feature" }, icon("sparkle"), "Recommended") : null),
+            c.risk ? h("details", { class: "option-more" }, h("summary", {}, "What it leaves"), h("p", {}, c.risk)) : null),
+          h("td", { class: "vc-num" }, eur0(c.savings)),
+          h("td", { class: "vc-num" }, eur0(c.oneOff)),
+          h("td", { class: "vc-num" }, c.days === null || c.days === undefined ? "none" : `after ${c.days} days`),
+          action(c, h("button", { type: "button", class: "vc-button vc-button--secondary vc-button--sm option-approve", disabled: c.status !== "open", onclick: () => act.approve(c.id) }, "Approve")))),
+        accept ? h("tr", { class: "option option--accept", dataset: { option: "accept", status: accept.status } },
+          h("th", { scope: "row" }, h("span", { class: "option-title" }, "Accept the gap"), h("span", { class: "cell-note" }, `Nothing changes; ${eur0(accept.residual)} a year stays unexplained.`)),
+          h("td", { colspan: "3", class: "option-reason" }, select),
+          action(accept, h("button", { type: "button", class: "vc-button vc-button--ghost vc-button--sm", disabled: accept.status !== "open", onclick: () => select.value ? act.accept(select.value) : select.focus() }, "Accept"))) : null)))];
   },
 
   drafts: (s, act) => [h("ul", { class: "drafts" }, s.drafts.map((d) => h("li", { class: "draft", dataset: { status: d.status } },

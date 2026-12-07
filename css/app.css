@@ -25,6 +25,8 @@ body[data-step="decide"] .vc-screen__body { --vc-screen-split: minmax(0, 2fr) mi
 .head-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--vc-space-2) var(--vc-space-3); margin-top: var(--vc-space-3); }
 .head-actions .vc-tag { flex: none; }
 .case-pick { position: relative; }
+/* Run it live and the AI notice beside it stay on one line together. */
+.live-pick { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--vc-space-2) var(--vc-space-3); }
 #case-button { max-width: 18rem; }
 #case-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .case-menu.vc-menu { position: absolute; inset-inline-start: 0; top: calc(100% + var(--vc-space-1)); z-index: var(--vc-z-dropdown); width: min(25rem, calc(100vw - 2rem)); }
@@ -35,6 +37,8 @@ body[data-step="decide"] .vc-screen__body { --vc-screen-split: minmax(0, 2fr) mi
 /* The claim takes the focus when the step changes, so a screen reader reads it; no ring on a heading. */
 #claim:focus, #main:focus { outline: none; }
 .vc-figures .vc-stat__value { white-space: nowrap; }
+/* A note that grows after a decision wraps rather than widening its figure and squeezing the claim. */
+.vc-figures .vc-stat__note { max-width: 10rem; text-wrap: balance; }
 /* Narrower than a projector's 1280 px, the claim takes the whole width and the key figures stand under it, so
    the claim keeps to two lines. */
 @media (max-width: 74.99em) and (min-width: 48em) {
@@ -103,23 +107,25 @@ body[data-step="decide"] .vc-screen__body { --vc-screen-split: minmax(0, 2fr) mi
 
 /* ---------------------------------------------------------------- step 4: the options */
 
-/* One compact row each, so all of them, accepting the gap included, stand above the decision bar. */
-.options { display: grid; gap: var(--vc-space-1); margin: 0; padding: 0; list-style: none; }
-.option { display: grid; grid-template-columns: minmax(0, 1fr) auto 7rem; align-items: center; gap: var(--vc-space-1) var(--vc-space-4); margin: 0; padding: var(--vc-space-2) var(--vc-space-3); border: 1px solid var(--vc-border); }
-.option::before { content: none; }
-.option[data-recommended="true"] { border-color: var(--vc-info-solid); }
-.option[data-status="approved"] { background: var(--vc-surface-selected); border: 2px solid var(--vc-accent); }
-.option:is([data-status="closed"], [data-status="rejected"]) { border-color: var(--vc-border-subtle); }
-.option:is([data-status="closed"], [data-status="rejected"]) :is(.option-title, .option-figures dd) { color: var(--vc-text-muted); font-weight: var(--vc-weight-regular); }
-.option-title { display: flex; flex-wrap: wrap; align-items: center; gap: var(--vc-space-hair) var(--vc-space-2); margin: 0; font-weight: var(--vc-weight-semibold); line-height: 1.25; text-wrap: balance; }
-.option-risk { margin: var(--vc-space-hair) 0 0; color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); line-height: 1.35; }
-.option-figures { display: grid; grid-template-columns: repeat(3, auto); gap: var(--vc-space-4); margin: 0; }
-.option-figures div { display: flex; flex-direction: column; gap: 1px; }
-.option-figures dt { color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); white-space: nowrap; }
-.option-figures dd { margin: 0; font-weight: var(--vc-weight-semibold); white-space: nowrap; }
-.option .vc-button { justify-content: center; }
-.option-state { display: inline-flex; align-items: center; justify-content: center; gap: var(--vc-space-1); margin: 0; font-weight: var(--vc-weight-semibold); }
-.option--accept { grid-template-columns: minmax(0, 1fr) 12rem 7rem; border-style: dashed; }
+/* One compact row each in a table, so all of them, accepting the gap included, stand above the decision bar. */
+.options { font-variant-numeric: tabular-nums; }
+.options th[scope="row"] { font-weight: var(--vc-weight-regular); }
+.options td { white-space: nowrap; }
+.option-title { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--vc-space-hair) var(--vc-space-2); font-weight: var(--vc-weight-semibold); line-height: 1.25; }
+.option-more { font-size: var(--vc-font-size-sm); }
+.option-more summary { width: fit-content; color: var(--vc-text-muted); cursor: pointer; }
+.option-more p { margin: var(--vc-space-1) 0 0; white-space: normal; }
+/* The agent's recommendation: a rule in its info colour along the row. Your decision: ink on the selection. */
+.option[data-recommended="true"] > th { box-shadow: inset 3px 0 0 var(--vc-info-solid); }
+.option[data-status="approved"] > * { background: var(--vc-surface-selected); }
+.option[data-status="approved"] > th { box-shadow: inset 3px 0 0 var(--vc-accent); }
+.option:is([data-status="closed"], [data-status="rejected"]) :is(.option-title, td) { color: var(--vc-text-muted); font-weight: var(--vc-weight-regular); }
+.option-act { text-align: end; }
+.option-state { display: inline-flex; align-items: center; gap: var(--vc-space-1); font-weight: var(--vc-weight-semibold); }
+.option--accept .cell-note { white-space: normal; }
+/* Once decided, the claim says what accepting leaves, so the row keeps to one line. */
+.option--accept:not([data-status="open"]) .cell-note { display: none; }
+.option-reason .vc-select { width: 100%; }
 
 /* ---------------------------------------------------------------- step 5: the drafts */
 
@@ -190,6 +196,8 @@ body[data-step="decide"] .vc-screen__body { --vc-screen-split: minmax(0, 2fr) mi
   .vc-screen__body { padding-block: var(--vc-space-3); }
   .vc-turn { padding-block: var(--vc-space-3); }
   .bars { gap: var(--vc-space-1); }
+  .options :is(th, td) { padding-block: var(--vc-space-1); }
+  .options thead th { padding-block: var(--vc-space-hair); }
   .draft-body { max-height: 7rem; }
 }
 @media (max-width: 74.99em) {
@@ -199,9 +207,7 @@ body[data-step="decide"] .vc-screen__body { --vc-screen-split: minmax(0, 2fr) mi
   .bar { grid-template-columns: minmax(0, 1fr); row-gap: var(--vc-space-1); }
   .bar-head { display: none; }
   .bar-price { text-align: start; }
-  .option, .option--accept { grid-template-columns: minmax(0, 1fr); }
-  .option-figures { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--vc-space-2); }
-  .option-figures dt { white-space: normal; }
+  .options td { white-space: normal; }
 }
 @media (prefers-reduced-motion: reduce) {
   .boot { transition: none; }
