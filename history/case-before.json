@@ -1,0 +1,3379 @@
+{
+ "base": "bb50124ba6539c544ed2198f418c762c60bfa6f6",
+ "captured": "2026-12-07",
+ "paths": {
+  "SC-GLOVES as played @decision": {
+   "engine": {
+    "opportunity": 14145.765051,
+    "justified": 698.625,
+    "spread": 0.42029,
+    "bar": 0.069,
+    "flagged": true,
+    "options": [
+     [
+      "H",
+      12501.375,
+      2400,
+      1644.390051,
+      30
+     ],
+     [
+      "R",
+      14145.765051,
+      7200,
+      0,
+      60
+     ],
+     [
+      "B",
+      16981.665051,
+      9600,
+      0,
+      90
+     ],
+     [
+      "accept",
+      0,
+      0,
+      14145.765051,
+      null
+     ]
+    ],
+    "recommended": "H",
+    "decision": null,
+    "drafts": []
+   },
+   "figures": [
+    "+42 %",
+    "+5 %",
+    "90 days",
+    "£,",
+    "£6.20",
+    "£62.00",
+    "€1.1609",
+    "€14,146",
+    "€6.00",
+    "€6.90",
+    "€7.20",
+    "€7.56",
+    "€720.00",
+    "€9.80"
+   ]
+  },
+  "SC-GLOVES as played @end": {
+   "engine": {
+    "opportunity": 14145.765051,
+    "justified": 698.625,
+    "spread": 0.42029,
+    "bar": 0.069,
+    "flagged": true,
+    "options": [
+     [
+      "H",
+      12501.375,
+      2400,
+      1644.390051,
+      30
+     ],
+     [
+      "R",
+      14145.765051,
+      7200,
+      0,
+      60
+     ],
+     [
+      "B",
+      16981.665051,
+      9600,
+      0,
+      90
+     ],
+     [
+      "accept",
+      0,
+      0,
+      14145.765051,
+      null
+     ]
+    ],
+    "recommended": "H",
+    "decision": "H",
+    "drafts": [
+     [
+      "change_request",
+      "approved"
+     ],
+     [
+      "buyer_notice",
+      "approved"
+     ]
+    ]
+   },
+   "figures": [
+    "+42 %",
+    "+5 %",
+    "90 days",
+    "£,",
+    "£6.20",
+    "£62.00",
+    "€1,644",
+    "€1.1609",
+    "€12,501",
+    "€14,146",
+    "€2,400",
+    "€6.00",
+    "€6.90",
+    "€7.20",
+    "€7.56",
+    "€720.00",
+    "€9.80"
+   ]
+  },
+  "SC-GLOVES -/recommended @end": {
+   "engine": {
+    "opportunity": 14145.765051,
+    "justified": 698.625,
+    "spread": 0.42029,
+    "bar": 0.069,
+    "flagged": true,
+    "options": [
+     [
+      "H",
+      12501.375,
+      2400,
+      1644.390051,
+      30
+     ],
+     [
+      "R",
+      14145.765051,
+      7200,
+      0,
+      60
+     ],
+     [
+      "B",
+      16981.665051,
+      9600,
+      0,
+      90
+     ],
+     [
+      "accept",
+      0,
+      0,
+      14145.765051,
+      null
+     ]
+    ],
+    "recommended": "H",
+    "decision": null,
+    "drafts": [
+     [
+      "change_request",
+      "pending"
+     ],
+     [
+      "buyer_notice",
+      "pending"
+     ]
+    ]
+   },
+   "figures": [
+    "+42 %",
+    "+5 %",
+    "90 days",
+    "£,",
+    "£6.20",
+    "£62.00",
+    "€1.1609",
+    "€14,146",
+    "€6.00",
+    "€6.90",
+    "€7.20",
+    "€7.56",
+    "€720.00",
+    "€9.80"
+   ]
+  },
+  "SC-GLOVES -/other:0 @end": {
+   "engine": {
+    "opportunity": 14145.765051,
+    "justified": 698.625,
+    "spread": 0.42029,
+    "bar": 0.069,
+    "flagged": true,
+    "options": [
+     [
+      "H",
+      12501.375,
+      2400,
+      1644.390051,
+      30
+     ],
+     [
+      "R",
+      14145.765051,
+      7200,
+      0,
+      60
+     ],
+     [
+      "B",
+      16981.665051,
+      9600,
+      0,
+      90
+     ],
+     [
+      "accept",
+      0,
+      0,
+      14145.765051,
+      null
+     ]
+    ],
+    "recommended": "H",
+    "decision": null,
+    "drafts": [
+     [
+      "negotiation_brief",
+      "pending"
+     ]
+    ]
+   },
+   "figures": [
+    "+42 %",
+    "+5 %",
+    "90 days",
+    "£,",
+    "£6.20",
+    "£62.00",
+    "€1.1609",
+    "€14,146",
+    "€6.00",
+    "€6.90",
+    "€7.20",
+    "€7.56",
+    "€720.00",
+    "€9.80"
+   ]
+  },
+  "SC-GLOVES -/other:1 @end": {
+   "engine": {
+    "opportunity": 14145.765051,
+    "justified": 698.625,
+    "spread": 0.42029,
+    "bar": 0.069,
+    "flagged": true,
+    "options": [
+     [
+      "H",
+      12501.375,
+      2400,
+      1644.390051,
+      30
+     ],
+     [
+      "R",
+      14145.765051,
+      7200,
+      0,
+      60
+     ],
+     [
+      "B",
+      16981.665051,
+      9600,
+      0,
+      90
+     ],
+     [
+      "accept",
+      0,
+      0,
+      14145.765051,
+      null
+     ]
+    ],
+    "recommended": "H",
+    "decision": null,
+    "drafts": [
+     [
+      "tender_memo",
+      "pending"
+     ]
+    ]
+   },
+   "figures": [
+    "+42 %",
+    "+5 %",
+    "90 days",
+    "£,",
+    "£6.20",
+    "£62.00",
+    "€1.1609",
+    "€14,146",
+    "€6.00",
+    "€6.90",
+    "€7.20",
+    "€7.56",
+    "€720.00",
+    "€9.80"
+   ]
+  },
+  "SC-GLOVES -/reject-then-approve @end": {
+   "engine": {
+    "opportunity": 14145.765051,
+    "justified": 698.625,
+    "spread": 0.42029,
+    "bar": 0.069,
+    "flagged": true,
+    "options": [
+     [
+      "H",
+      12501.375,
+      2400,
+      1644.390051,
+      30
+     ],
+     [
+      "R",
+      14145.765051,
+      7200,
+      0,
+      60
+     ],
+     [
+      "B",
+      16981.665051,
+      9600,
+      0,
+      90
+     ],
+     [
+      "accept",
+      0,
+      0,
+      14145.765051,
+      null
+     ]
+    ],
+    "recommended": "H",
+    "decision": null,
+    "drafts": [
+     [
+      "tender_memo",
+      "pending"
+     ]
+    ]
+   },
+   "figures": [
+    "+42 %",
+    "+5 %",
+    "90 days",
+    "£,",
+    "£6.20",
+    "£62.00",
+    "€1.1609",
+    "€14,146",
+    "€6.00",
+    "€6.90",
+    "€7.20",
+    "€7.56",
+    "€720.00",
+    "€9.80"
+   ]
+  },
+  "SC-GLOVES -/reject-all-then-accept @end": {
+   "engine": {
+    "opportunity": 14145.765051,
+    "justified": 698.625,
+    "spread": 0.42029,
+    "bar": 0.069,
+    "flagged": true,
+    "options": [
+     [
+      "H",
+      12501.375,
+      2400,
+      1644.390051,
+      30
+     ],
+     [
+      "R",
+      14145.765051,
+      7200,
+      0,
+      60
+     ],
+     [
+      "B",
+      16981.665051,
+      9600,
+      0,
+      90
+     ],
+     [
+      "accept",
+      0,
+      0,
+      14145.765051,
+      null
+     ]
+    ],
+    "recommended": "H",
+    "decision": null,
+    "drafts": [
+     [
+      "variance_memo",
+      "pending"
+     ]
+    ]
+   },
+   "figures": [
+    "+42 %",
+    "+5 %",
+    "90 days",
+    "£,",
+    "£6.20",
+    "£62.00",
+    "€1.1609",
+    "€14,146",
+    "€6.00",
+    "€6.90",
+    "€7.20",
+    "€7.56",
+    "€720.00",
+    "€9.80"
+   ]
+  },
+  "SC-GLOVES -/accept @end": {
+   "engine": {
+    "opportunity": 14145.765051,
+    "justified": 698.625,
+    "spread": 0.42029,
+    "bar": 0.069,
+    "flagged": true,
+    "options": [
+     [
+      "H",
+      12501.375,
+      2400,
+      1644.390051,
+      30
+     ],
+     [
+      "R",
+      14145.765051,
+      7200,
+      0,
+      60
+     ],
+     [
+      "B",
+      16981.665051,
+      9600,
+      0,
+      90
+     ],
+     [
+      "accept",
+      0,
+      0,
+      14145.765051,
+      null
+     ]
+    ],
+    "recommended": "H",
+    "decision": null,
+    "drafts": [
+     [
+      "variance_memo",
+      "pending"
+     ]
+    ]
+   },
+   "figures": [
+    "+42 %",
+    "+5 %",
+    "90 days",
+    "£,",
+    "£6.20",
+    "£62.00",
+    "€1.1609",
+    "€14,146",
+    "€6.00",
+    "€6.90",
+    "€7.20",
+    "€7.56",
+    "€720.00",
+    "€9.80"
+   ]
+  },
+  "SC-CONSULT as played @decision": {
+   "engine": {
+    "opportunity": 36155.442015,
+    "justified": 0,
+    "spread": 0.372944,
+    "bar": 1150,
+    "flagged": true,
+    "options": [
+     [
+      "H",
+      19000,
+      2400,
+      17155.442015,
+      30
+     ],
+     [
+      "R",
+      36155.442015,
+      7200,
+      0,
+      60
+     ],
+     [
+      "B",
+      44435.442015,
+      9600,
+      0,
+      90
+     ],
+     [
+      "accept",
+      0,
+      0,
+      36155.442015,
+      null
+     ]
+    ],
+    "recommended": "B",
+    "decision": null,
+    "drafts": []
+   },
+   "figures": [
+    "+37 %",
+    "90 days",
+    "£,",
+    "£1,360.00",
+    "£170.00",
+    "€1,150.00",
+    "€1,200.00",
+    "€1,450.00",
+    "€1,578.89",
+    "€1.1609",
+    "€150.00",
+    "€36,155"
+   ]
+  },
+  "SC-CONSULT as played @end": {
+   "engine": {
+    "opportunity": 36155.442015,
+    "justified": 0,
+    "spread": 0.372944,
+    "bar": 1150,
+    "flagged": true,
+    "options": [
+     [
+      "H",
+      19000,
+      2400,
+      17155.442015,
+      30
+     ],
+     [
+      "R",
+      36155.442015,
+      7200,
+      0,
+      60
+     ],
+     [
+      "B",
+      44435.442015,
+      9600,
+      0,
+      90
+     ],
+     [
+      "accept",
+      0,
+      0,
+      36155.442015,
+      null
+     ]
+    ],
+    "recommended": "B",
+    "decision": "B",
+    "drafts": [
+     [
+      "tender_memo",
+      "approved"
+     ]
+    ]
+   },
+   "figures": [
+    "+37 %",
+    "90 days",
+    "£,",
+    "£1,360.00",
+    "£170.00",
+    "€0",
+    "€1,150.00",
+    "€1,200.00",
+    "€1,450.00",
+    "€1,578.89",
+    "€1.1609",
+    "€150.00",
+    "€36,155",
+    "€44,435",
+    "€8,280",
+    "€9,600"
+   ]
+  },
+  "SC-CONSULT confirmed/recommended @end": {
+   "engine": {
+    "opportunity": 36155.442015,
+    "justified": 0,
+    "spread": 0.372944,
+    "bar": 1150,
+    "flagged": true,
+    "options": [
+     [
+      "H",
+      19000,
+      2400,
+      17155.442015,
+      30
+     ],
+     [
+      "R",
+      36155.442015,
+      7200,
+      0,
+      60
+     ],
+     [
+      "B",
+      44435.442015,
+      9600,
+      0,
+      90
+     ],
+     [
+      "accept",
+      0,
+      0,
+      36155.442015,
+      null
+     ]
+    ],
+    "recommended": "B",
+    "decision": null,
+    "drafts": [
+     [
+      "tender_memo",
+      "pending"
+     ]
+    ]
+   },
+   "figures": [
+    "+37 %",
+    "90 days",
+    "£,",
+    "£1,360.00",
+    "£170.00",
+    "€1,150.00",
+    "€1,200.00",
+    "€1,450.00",
+    "€1,578.89",
+    "€1.1609",
+    "€150.00",
+    "€36,155"
+   ]
+  },
+  "SC-CONSULT confirmed/other:0 @end": {
+   "engine": {
+    "opportunity": 36155.442015,
+    "justified": 0,
+    "spread": 0.372944,
+    "bar": 1150,
+    "flagged": true,
+    "options": [
+     [
+      "H",
+      19000,
+      2400,
+      17155.442015,
+      30
+     ],
+     [
+      "R",
+      36155.442015,
+      7200,
+      0,
+      60
+     ],
+     [
+      "B",
+      44435.442015,
+      9600,
+      0,
+      90
+     ],
+     [
+      "accept",
+      0,
+      0,
+      36155.442015,
+      null
+     ]
+    ],
+    "recommended": "B",
+    "decision": null,
+    "drafts": [
+     [
+      "change_request",
+      "pending"
+     ],
+     [
+      "buyer_notice",
+      "pending"
+     ]
+    ]
+   },
+   "figures": [
+    "+37 %",
+    "90 days",
+    "£,",
+    "£1,360.00",
+    "£170.00",
+    "€1,150.00",
+    "€1,200.00",
+    "€1,450.00",
+    "€1,578.89",
+    "€1.1609",
+    "€150.00",
+    "€36,155"
+   ]
+  },
+  "SC-CONSULT confirmed/other:1 @end": {
+   "engine": {
+    "opportunity": 36155.442015,
+    "justified": 0,
+    "spread": 0.372944,
+    "bar": 1150,
+    "flagged": true,
+    "options": [
+     [
+      "H",
+      19000,
+      2400,
+      17155.442015,
+      30
+     ],
+     [
+      "R",
+      36155.442015,
+      7200,
+      0,
+      60
+     ],
+     [
+      "B",
+      44435.442015,
+      9600,
+      0,
+      90
+     ],
+     [
+      "accept",
+      0,
+      0,
+      36155.442015,
+      null
+     ]
+    ],
+    "recommended": "B",
+    "decision": null,
+    "drafts": [
+     [
+      "negotiation_brief",
+      "pending"
+     ]
+    ]
+   },
+   "figures": [
+    "+37 %",
+    "90 days",
+    "£,",
+    "£1,360.00",
+    "£170.00",
+    "€1,150.00",
+    "€1,200.00",
+    "€1,450.00",
+    "€1,578.89",
+    "€1.1609",
+    "€150.00",
+    "€36,155"
+   ]
+  },
+  "SC-CONSULT confirmed/reject-then-approve @end": {
+   "engine": {
+    "opportunity": 36155.442015,
+    "justified": 0,
+    "spread": 0.372944,
+    "bar": 1150,
+    "flagged": true,
+    "options": [
+     [
+      "H",
+      19000,
+      2400,
+      17155.442015,
+      30
+     ],
+     [
+      "R",
+      36155.442015,
+      7200,
+      0,
+      60
+     ],
+     [
+      "B",
+      44435.442015,
+      9600,
+      0,
+      90
+     ],
+     [
+      "accept",
+      0,
+      0,
+      36155.442015,
+      null
+     ]
+    ],
+    "recommended": "B",
+    "decision": null,
+    "drafts": [
+     [
+      "negotiation_brief",
+      "pending"
+     ]
+    ]
+   },
+   "figures": [
+    "+37 %",
+    "90 days",
+    "£,",
+    "£1,360.00",
+    "£170.00",
+    "€1,150.00",
+    "€1,200.00",
+    "€1,450.00",
+    "€1,578.89",
+    "€1.1609",
+    "€150.00",
+    "€36,155"
+   ]
+  },
+  "SC-CONSULT confirmed/reject-all-then-accept @end": {
+   "engine": {
+    "opportunity": 36155.442015,
+    "justified": 0,
+    "spread": 0.372944,
+    "bar": 1150,
+    "flagged": true,
+    "options": [
+     [
+      "H",
+      19000,
+      2400,
+      17155.442015,
+      30
+     ],
+     [
+      "R",
+      36155.442015,
+      7200,
+      0,
+      60
+     ],
+     [
+      "B",
+      44435.442015,
+      9600,
+      0,
+      90
+     ],
+     [
+      "accept",
+      0,
+      0,
+      36155.442015,
+      null
+     ]
+    ],
+    "recommended": "B",
+    "decision": null,
+    "drafts": [
+     [
+      "variance_memo",
+      "pending"
+     ]
+    ]
+   },
+   "figures": [
+    "+37 %",
+    "90 days",
+    "£,",
+    "£1,360.00",
+    "£170.00",
+    "€1,150.00",
+    "€1,200.00",
+    "€1,450.00",
+    "€1,578.89",
+    "€1.1609",
+    "€150.00",
+    "€36,155"
+   ]
+  },
+  "SC-CONSULT confirmed/accept @end": {
+   "engine": {
+    "opportunity": 36155.442015,
+    "justified": 0,
+    "spread": 0.372944,
+    "bar": 1150,
+    "flagged": true,
+    "options": [
+     [
+      "H",
+      19000,
+      2400,
+      17155.442015,
+      30
+     ],
+     [
+      "R",
+      36155.442015,
+      7200,
+      0,
+      60
+     ],
+     [
+      "B",
+      44435.442015,
+      9600,
+      0,
+      90
+     ],
+     [
+      "accept",
+      0,
+      0,
+      36155.442015,
+      null
+     ]
+    ],
+    "recommended": "B",
+    "decision": null,
+    "drafts": [
+     [
+      "variance_memo",
+      "pending"
+     ]
+    ]
+   },
+   "figures": [
+    "+37 %",
+    "90 days",
+    "£,",
+    "£1,360.00",
+    "£170.00",
+    "€1,150.00",
+    "€1,200.00",
+    "€1,450.00",
+    "€1,578.89",
+    "€1.1609",
+    "€150.00",
+    "€36,155"
+   ]
+  },
+  "SC-CONSULT confirmed:other-unit/recommended @end": {
+   "engine": {
+    "opportunity": 36155.442015,
+    "justified": 0,
+    "spread": 0.372944,
+    "bar": 143.75,
+    "flagged": true,
+    "options": [
+     [
+      "H",
+      19000,
+      2400,
+      17155.442015,
+      30
+     ],
+     [
+      "R",
+      36155.442015,
+      7200,
+      0,
+      60
+     ],
+     [
+      "B",
+      44435.442015,
+      9600,
+      0,
+      90
+     ],
+     [
+      "accept",
+      0,
+      0,
+      36155.442015,
+      null
+     ]
+    ],
+    "recommended": "B",
+    "decision": null,
+    "drafts": [
+     [
+      "tender_memo",
+      "pending"
+     ]
+    ]
+   },
+   "figures": [
+    "+37 %",
+    "90 days",
+    "£,",
+    "£170.00",
+    "€1,150.00",
+    "€1,450.00",
+    "€1.1609",
+    "€143.75",
+    "€150.00",
+    "€181.25",
+    "€197.36",
+    "€36,155"
+   ]
+  },
+  "SC-CONSULT confirmed:other-unit/other:0 @end": {
+   "engine": {
+    "opportunity": 36155.442015,
+    "justified": 0,
+    "spread": 0.372944,
+    "bar": 143.75,
+    "flagged": true,
+    "options": [
+     [
+      "H",
+      19000,
+      2400,
+      17155.442015,
+      30
+     ],
+     [
+      "R",
+      36155.442015,
+      7200,
+      0,
+      60
+     ],
+     [
+      "B",
+      44435.442015,
+      9600,
+      0,
+      90
+     ],
+     [
+      "accept",
+      0,
+      0,
+      36155.442015,
+      null
+     ]
+    ],
+    "recommended": "B",
+    "decision": null,
+    "drafts": [
+     [
+      "change_request",
+      "pending"
+     ],
+     [
+      "buyer_notice",
+      "pending"
+     ]
+    ]
+   },
+   "figures": [
+    "+37 %",
+    "90 days",
+    "£,",
+    "£170.00",
+    "€1,150.00",
+    "€1,450.00",
+    "€1.1609",
+    "€143.75",
+    "€150.00",
+    "€181.25",
+    "€197.36",
+    "€36,155"
+   ]
+  },
+  "SC-CONSULT confirmed:other-unit/other:1 @end": {
+   "engine": {
+    "opportunity": 36155.442015,
+    "justified": 0,
+    "spread": 0.372944,
+    "bar": 143.75,
+    "flagged": true,
+    "options": [
+     [
+      "H",
+      19000,
+      2400,
+      17155.442015,
+      30
+     ],
+     [
+      "R",
+      36155.442015,
+      7200,
+      0,
+      60
+     ],
+     [
+      "B",
+      44435.442015,
+      9600,
+      0,
+      90
+     ],
+     [
+      "accept",
+      0,
+      0,
+      36155.442015,
+      null
+     ]
+    ],
+    "recommended": "B",
+    "decision": null,
+    "drafts": [
+     [
+      "negotiation_brief",
+      "pending"
+     ]
+    ]
+   },
+   "figures": [
+    "+37 %",
+    "90 days",
+    "£,",
+    "£170.00",
+    "€1,150.00",
+    "€1,450.00",
+    "€1.1609",
+    "€143.75",
+    "€150.00",
+    "€181.25",
+    "€197.36",
+    "€36,155"
+   ]
+  },
+  "SC-CONSULT confirmed:other-unit/reject-then-approve @end": {
+   "engine": {
+    "opportunity": 36155.442015,
+    "justified": 0,
+    "spread": 0.372944,
+    "bar": 143.75,
+    "flagged": true,
+    "options": [
+     [
+      "H",
+      19000,
+      2400,
+      17155.442015,
+      30
+     ],
+     [
+      "R",
+      36155.442015,
+      7200,
+      0,
+      60
+     ],
+     [
+      "B",
+      44435.442015,
+      9600,
+      0,
+      90
+     ],
+     [
+      "accept",
+      0,
+      0,
+      36155.442015,
+      null
+     ]
+    ],
+    "recommended": "B",
+    "decision": null,
+    "drafts": [
+     [
+      "negotiation_brief",
+      "pending"
+     ]
+    ]
+   },
+   "figures": [
+    "+37 %",
+    "90 days",
+    "£,",
+    "£170.00",
+    "€1,150.00",
+    "€1,450.00",
+    "€1.1609",
+    "€143.75",
+    "€150.00",
+    "€181.25",
+    "€197.36",
+    "€36,155"
+   ]
+  },
+  "SC-CONSULT confirmed:other-unit/reject-all-then-accept @end": {
+   "engine": {
+    "opportunity": 36155.442015,
+    "justified": 0,
+    "spread": 0.372944,
+    "bar": 143.75,
+    "flagged": true,
+    "options": [
+     [
+      "H",
+      19000,
+      2400,
+      17155.442015,
+      30
+     ],
+     [
+      "R",
+      36155.442015,
+      7200,
+      0,
+      60
+     ],
+     [
+      "B",
+      44435.442015,
+      9600,
+      0,
+      90
+     ],
+     [
+      "accept",
+      0,
+      0,
+      36155.442015,
+      null
+     ]
+    ],
+    "recommended": "B",
+    "decision": null,
+    "drafts": [
+     [
+      "variance_memo",
+      "pending"
+     ]
+    ]
+   },
+   "figures": [
+    "+37 %",
+    "90 days",
+    "£,",
+    "£170.00",
+    "€1,150.00",
+    "€1,450.00",
+    "€1.1609",
+    "€143.75",
+    "€150.00",
+    "€181.25",
+    "€197.36",
+    "€36,155"
+   ]
+  },
+  "SC-CONSULT confirmed:other-unit/accept @end": {
+   "engine": {
+    "opportunity": 36155.442015,
+    "justified": 0,
+    "spread": 0.372944,
+    "bar": 143.75,
+    "flagged": true,
+    "options": [
+     [
+      "H",
+      19000,
+      2400,
+      17155.442015,
+      30
+     ],
+     [
+      "R",
+      36155.442015,
+      7200,
+      0,
+      60
+     ],
+     [
+      "B",
+      44435.442015,
+      9600,
+      0,
+      90
+     ],
+     [
+      "accept",
+      0,
+      0,
+      36155.442015,
+      null
+     ]
+    ],
+    "recommended": "B",
+    "decision": null,
+    "drafts": [
+     [
+      "variance_memo",
+      "pending"
+     ]
+    ]
+   },
+   "figures": [
+    "+37 %",
+    "90 days",
+    "£,",
+    "£170.00",
+    "€1,150.00",
+    "€1,450.00",
+    "€1.1609",
+    "€143.75",
+    "€150.00",
+    "€181.25",
+    "€197.36",
+    "€36,155"
+   ]
+  },
+  "SC-CONSULT split:0/recommended @end": {
+   "engine": {
+    "opportunity": 30155.442015,
+    "justified": 0,
+    "spread": 0.315738,
+    "bar": 1200,
+    "flagged": true,
+    "options": [
+     [
+      "H",
+      15000,
+      1200,
+      15155.442015,
+      30
+     ],
+     [
+      "R",
+      30155.442015,
+      4800,
+      0,
+      60
+     ],
+     [
+      "B",
+      34475.442015,
+      9600,
+      0,
+      90
+     ],
+     [
+      "accept",
+      0,
+      0,
+      30155.442015,
+      null
+     ]
+    ],
+    "recommended": "R",
+    "decision": null,
+    "drafts": [
+     [
+      "negotiation_brief",
+      "pending"
+     ]
+    ]
+   },
+   "figures": [
+    "+32 %",
+    "90 days",
+    "£,",
+    "£1,360.00",
+    "£170.00",
+    "€1,200.00",
+    "€1,450.00",
+    "€1,578.89",
+    "€1.1609",
+    "€150.00",
+    "€30,155"
+   ]
+  },
+  "SC-CONSULT split:0/other:0 @end": {
+   "engine": {
+    "opportunity": 30155.442015,
+    "justified": 0,
+    "spread": 0.315738,
+    "bar": 1200,
+    "flagged": true,
+    "options": [
+     [
+      "H",
+      15000,
+      1200,
+      15155.442015,
+      30
+     ],
+     [
+      "R",
+      30155.442015,
+      4800,
+      0,
+      60
+     ],
+     [
+      "B",
+      34475.442015,
+      9600,
+      0,
+      90
+     ],
+     [
+      "accept",
+      0,
+      0,
+      30155.442015,
+      null
+     ]
+    ],
+    "recommended": "R",
+    "decision": null,
+    "drafts": [
+     [
+      "change_request",
+      "pending"
+     ],
+     [
+      "buyer_notice",
+      "pending"
+     ]
+    ]
+   },
+   "figures": [
+    "+32 %",
+    "90 days",
+    "£,",
+    "£1,360.00",
+    "£170.00",
+    "€1,200.00",
+    "€1,450.00",
+    "€1,578.89",
+    "€1.1609",
+    "€150.00",
+    "€30,155"
+   ]
+  },
+  "SC-CONSULT split:0/other:1 @end": {
+   "engine": {
+    "opportunity": 30155.442015,
+    "justified": 0,
+    "spread": 0.315738,
+    "bar": 1200,
+    "flagged": true,
+    "options": [
+     [
+      "H",
+      15000,
+      1200,
+      15155.442015,
+      30
+     ],
+     [
+      "R",
+      30155.442015,
+      4800,
+      0,
+      60
+     ],
+     [
+      "B",
+      34475.442015,
+      9600,
+      0,
+      90
+     ],
+     [
+      "accept",
+      0,
+      0,
+      30155.442015,
+      null
+     ]
+    ],
+    "recommended": "R",
+    "decision": null,
+    "drafts": [
+     [
+      "tender_memo",
+      "pending"
+     ]
+    ]
+   },
+   "figures": [
+    "+32 %",
+    "90 days",
+    "£,",
+    "£1,360.00",
+    "£170.00",
+    "€1,200.00",
+    "€1,450.00",
+    "€1,578.89",
+    "€1.1609",
+    "€150.00",
+    "€30,155"
+   ]
+  },
+  "SC-CONSULT split:0/reject-then-approve @end": {
+   "engine": {
+    "opportunity": 30155.442015,
+    "justified": 0,
+    "spread": 0.315738,
+    "bar": 1200,
+    "flagged": true,
+    "options": [
+     [
+      "H",
+      15000,
+      1200,
+      15155.442015,
+      30
+     ],
+     [
+      "R",
+      30155.442015,
+      4800,
+      0,
+      60
+     ],
+     [
+      "B",
+      34475.442015,
+      9600,
+      0,
+      90
+     ],
+     [
+      "accept",
+      0,
+      0,
+      30155.442015,
+      null
+     ]
+    ],
+    "recommended": "R",
+    "decision": null,
+    "drafts": [
+     [
+      "tender_memo",
+      "pending"
+     ]
+    ]
+   },
+   "figures": [
+    "+32 %",
+    "90 days",
+    "£,",
+    "£1,360.00",
+    "£170.00",
+    "€1,200.00",
+    "€1,450.00",
+    "€1,578.89",
+    "€1.1609",
+    "€150.00",
+    "€30,155"
+   ]
+  },
+  "SC-CONSULT split:0/reject-all-then-accept @end": {
+   "engine": {
+    "opportunity": 30155.442015,
+    "justified": 0,
+    "spread": 0.315738,
+    "bar": 1200,
+    "flagged": true,
+    "options": [
+     [
+      "H",
+      15000,
+      1200,
+      15155.442015,
+      30
+     ],
+     [
+      "R",
+      30155.442015,
+      4800,
+      0,
+      60
+     ],
+     [
+      "B",
+      34475.442015,
+      9600,
+      0,
+      90
+     ],
+     [
+      "accept",
+      0,
+      0,
+      30155.442015,
+      null
+     ]
+    ],
+    "recommended": "R",
+    "decision": null,
+    "drafts": [
+     [
+      "variance_memo",
+      "pending"
+     ]
+    ]
+   },
+   "figures": [
+    "+32 %",
+    "90 days",
+    "£,",
+    "£1,360.00",
+    "£170.00",
+    "€1,200.00",
+    "€1,450.00",
+    "€1,578.89",
+    "€1.1609",
+    "€150.00",
+    "€30,155"
+   ]
+  },
+  "SC-CONSULT split:0/accept @end": {
+   "engine": {
+    "opportunity": 30155.442015,
+    "justified": 0,
+    "spread": 0.315738,
+    "bar": 1200,
+    "flagged": true,
+    "options": [
+     [
+      "H",
+      15000,
+      1200,
+      15155.442015,
+      30
+     ],
+     [
+      "R",
+      30155.442015,
+      4800,
+      0,
+      60
+     ],
+     [
+      "B",
+      34475.442015,
+      9600,
+      0,
+      90
+     ],
+     [
+      "accept",
+      0,
+      0,
+      30155.442015,
+      null
+     ]
+    ],
+    "recommended": "R",
+    "decision": null,
+    "drafts": [
+     [
+      "variance_memo",
+      "pending"
+     ]
+    ]
+   },
+   "figures": [
+    "+32 %",
+    "90 days",
+    "£,",
+    "£1,360.00",
+    "£170.00",
+    "€1,200.00",
+    "€1,450.00",
+    "€1,578.89",
+    "€1.1609",
+    "€150.00",
+    "€30,155"
+   ]
+  },
+  "SC-CONSULT rejected/recommended @end": {
+   "engine": {
+    "opportunity": null,
+    "justified": null,
+    "spread": null,
+    "bar": null,
+    "flagged": null,
+    "options": [],
+    "recommended": null,
+    "decision": null,
+    "drafts": []
+   },
+   "figures": [
+    "£170.00",
+    "€1,150.00",
+    "€1,450.00",
+    "€150.00"
+   ]
+  },
+  "SC-CONSULT rejected/other:0 @end": {
+   "engine": {
+    "opportunity": null,
+    "justified": null,
+    "spread": null,
+    "bar": null,
+    "flagged": null,
+    "options": [],
+    "recommended": null,
+    "decision": null,
+    "drafts": []
+   },
+   "figures": [
+    "£170.00",
+    "€1,150.00",
+    "€1,450.00",
+    "€150.00"
+   ]
+  },
+  "SC-CONSULT rejected/other:1 @end": {
+   "engine": {
+    "opportunity": null,
+    "justified": null,
+    "spread": null,
+    "bar": null,
+    "flagged": null,
+    "options": [],
+    "recommended": null,
+    "decision": null,
+    "drafts": []
+   },
+   "figures": [
+    "£170.00",
+    "€1,150.00",
+    "€1,450.00",
+    "€150.00"
+   ]
+  },
+  "SC-CONSULT rejected/reject-then-approve @end": {
+   "engine": {
+    "opportunity": null,
+    "justified": null,
+    "spread": null,
+    "bar": null,
+    "flagged": null,
+    "options": [],
+    "recommended": null,
+    "decision": null,
+    "drafts": []
+   },
+   "figures": [
+    "£170.00",
+    "€1,150.00",
+    "€1,450.00",
+    "€150.00"
+   ]
+  },
+  "SC-CONSULT rejected/reject-all-then-accept @end": {
+   "engine": {
+    "opportunity": null,
+    "justified": null,
+    "spread": null,
+    "bar": null,
+    "flagged": null,
+    "options": [],
+    "recommended": null,
+    "decision": null,
+    "drafts": []
+   },
+   "figures": [
+    "£170.00",
+    "€1,150.00",
+    "€1,450.00",
+    "€150.00"
+   ]
+  },
+  "SC-CONSULT rejected/accept @end": {
+   "engine": {
+    "opportunity": null,
+    "justified": null,
+    "spread": null,
+    "bar": null,
+    "flagged": null,
+    "options": [],
+    "recommended": null,
+    "decision": null,
+    "drafts": []
+   },
+   "figures": [
+    "£170.00",
+    "€1,150.00",
+    "€1,450.00",
+    "€150.00"
+   ]
+  },
+  "SC-HOSES as played @decision": {
+   "engine": {
+    "opportunity": 11736,
+    "justified": 4104,
+    "spread": 0.171053,
+    "bar": 38,
+    "flagged": true,
+    "options": [
+     [
+      "H",
+      11736,
+      2400,
+      0,
+      30
+     ],
+     [
+      "R",
+      11736,
+      4800,
+      0,
+      60
+     ],
+     [
+      "B",
+      17436,
+      9600,
+      0,
+      90
+     ],
+     [
+      "accept",
+      0,
+      0,
+      11736,
+      null
+     ]
+    ],
+    "recommended": "H",
+    "decision": null,
+    "drafts": []
+   },
+   "figures": [
+    "+17 %",
+    "90 days",
+    "€11,736",
+    "€38.00",
+    "€38.40",
+    "€44.50"
+   ]
+  },
+  "SC-HOSES as played @end": {
+   "engine": {
+    "opportunity": 11736,
+    "justified": 4104,
+    "spread": 0.171053,
+    "bar": 38,
+    "flagged": true,
+    "options": [
+     [
+      "H",
+      11736,
+      2400,
+      0,
+      30
+     ],
+     [
+      "R",
+      11736,
+      4800,
+      0,
+      60
+     ],
+     [
+      "B",
+      17436,
+      9600,
+      0,
+      90
+     ],
+     [
+      "accept",
+      0,
+      0,
+      11736,
+      null
+     ]
+    ],
+    "recommended": "H",
+    "decision": "H",
+    "drafts": [
+     [
+      "change_request",
+      "approved"
+     ],
+     [
+      "buyer_notice",
+      "approved"
+     ]
+    ]
+   },
+   "figures": [
+    "+17 %",
+    "90 days",
+    "€0",
+    "€11,736",
+    "€2,400",
+    "€38.00",
+    "€38.40",
+    "€44.50"
+   ]
+  },
+  "SC-HOSES -/recommended @end": {
+   "engine": {
+    "opportunity": 11736,
+    "justified": 4104,
+    "spread": 0.171053,
+    "bar": 38,
+    "flagged": true,
+    "options": [
+     [
+      "H",
+      11736,
+      2400,
+      0,
+      30
+     ],
+     [
+      "R",
+      11736,
+      4800,
+      0,
+      60
+     ],
+     [
+      "B",
+      17436,
+      9600,
+      0,
+      90
+     ],
+     [
+      "accept",
+      0,
+      0,
+      11736,
+      null
+     ]
+    ],
+    "recommended": "H",
+    "decision": null,
+    "drafts": [
+     [
+      "change_request",
+      "pending"
+     ],
+     [
+      "buyer_notice",
+      "pending"
+     ]
+    ]
+   },
+   "figures": [
+    "+17 %",
+    "90 days",
+    "€11,736",
+    "€38.00",
+    "€38.40",
+    "€44.50"
+   ]
+  },
+  "SC-HOSES -/other:0 @end": {
+   "engine": {
+    "opportunity": 11736,
+    "justified": 4104,
+    "spread": 0.171053,
+    "bar": 38,
+    "flagged": true,
+    "options": [
+     [
+      "H",
+      11736,
+      2400,
+      0,
+      30
+     ],
+     [
+      "R",
+      11736,
+      4800,
+      0,
+      60
+     ],
+     [
+      "B",
+      17436,
+      9600,
+      0,
+      90
+     ],
+     [
+      "accept",
+      0,
+      0,
+      11736,
+      null
+     ]
+    ],
+    "recommended": "H",
+    "decision": null,
+    "drafts": [
+     [
+      "negotiation_brief",
+      "pending"
+     ]
+    ]
+   },
+   "figures": [
+    "+17 %",
+    "90 days",
+    "€11,736",
+    "€38.00",
+    "€38.40",
+    "€44.50"
+   ]
+  },
+  "SC-HOSES -/other:1 @end": {
+   "engine": {
+    "opportunity": 11736,
+    "justified": 4104,
+    "spread": 0.171053,
+    "bar": 38,
+    "flagged": true,
+    "options": [
+     [
+      "H",
+      11736,
+      2400,
+      0,
+      30
+     ],
+     [
+      "R",
+      11736,
+      4800,
+      0,
+      60
+     ],
+     [
+      "B",
+      17436,
+      9600,
+      0,
+      90
+     ],
+     [
+      "accept",
+      0,
+      0,
+      11736,
+      null
+     ]
+    ],
+    "recommended": "H",
+    "decision": null,
+    "drafts": [
+     [
+      "tender_memo",
+      "pending"
+     ]
+    ]
+   },
+   "figures": [
+    "+17 %",
+    "90 days",
+    "€11,736",
+    "€38.00",
+    "€38.40",
+    "€44.50"
+   ]
+  },
+  "SC-HOSES -/reject-then-approve @end": {
+   "engine": {
+    "opportunity": 11736,
+    "justified": 4104,
+    "spread": 0.171053,
+    "bar": 38,
+    "flagged": true,
+    "options": [
+     [
+      "H",
+      11736,
+      2400,
+      0,
+      30
+     ],
+     [
+      "R",
+      11736,
+      4800,
+      0,
+      60
+     ],
+     [
+      "B",
+      17436,
+      9600,
+      0,
+      90
+     ],
+     [
+      "accept",
+      0,
+      0,
+      11736,
+      null
+     ]
+    ],
+    "recommended": "H",
+    "decision": null,
+    "drafts": [
+     [
+      "tender_memo",
+      "pending"
+     ]
+    ]
+   },
+   "figures": [
+    "+17 %",
+    "90 days",
+    "€11,736",
+    "€38.00",
+    "€38.40",
+    "€44.50"
+   ]
+  },
+  "SC-HOSES -/reject-all-then-accept @end": {
+   "engine": {
+    "opportunity": 11736,
+    "justified": 4104,
+    "spread": 0.171053,
+    "bar": 38,
+    "flagged": true,
+    "options": [
+     [
+      "H",
+      11736,
+      2400,
+      0,
+      30
+     ],
+     [
+      "R",
+      11736,
+      4800,
+      0,
+      60
+     ],
+     [
+      "B",
+      17436,
+      9600,
+      0,
+      90
+     ],
+     [
+      "accept",
+      0,
+      0,
+      11736,
+      null
+     ]
+    ],
+    "recommended": "H",
+    "decision": null,
+    "drafts": [
+     [
+      "variance_memo",
+      "pending"
+     ]
+    ]
+   },
+   "figures": [
+    "+17 %",
+    "90 days",
+    "€11,736",
+    "€38.00",
+    "€38.40",
+    "€44.50"
+   ]
+  },
+  "SC-HOSES -/accept @end": {
+   "engine": {
+    "opportunity": 11736,
+    "justified": 4104,
+    "spread": 0.171053,
+    "bar": 38,
+    "flagged": true,
+    "options": [
+     [
+      "H",
+      11736,
+      2400,
+      0,
+      30
+     ],
+     [
+      "R",
+      11736,
+      4800,
+      0,
+      60
+     ],
+     [
+      "B",
+      17436,
+      9600,
+      0,
+      90
+     ],
+     [
+      "accept",
+      0,
+      0,
+      11736,
+      null
+     ]
+    ],
+    "recommended": "H",
+    "decision": null,
+    "drafts": [
+     [
+      "variance_memo",
+      "pending"
+     ]
+    ]
+   },
+   "figures": [
+    "+17 %",
+    "90 days",
+    "€11,736",
+    "€38.00",
+    "€38.40",
+    "€44.50"
+   ]
+  },
+  "SC-BOXES as played @end": {
+   "engine": {
+    "opportunity": 1600,
+    "justified": 0,
+    "spread": 0.010582,
+    "bar": 1.89,
+    "flagged": false,
+    "options": [],
+    "recommended": null,
+    "decision": null,
+    "drafts": []
+   },
+   "figures": [
+    "+1.1 %",
+    "+5 %",
+    "£1.62",
+    "€1,600",
+    "€1.80",
+    "€1.88",
+    "€1.89",
+    "€1.90",
+    "€1.91",
+    "€5,000"
+   ]
+  },
+  "SC-BOXES -/recommended @end": {
+   "engine": {
+    "opportunity": 1600,
+    "justified": 0,
+    "spread": 0.010582,
+    "bar": 1.89,
+    "flagged": false,
+    "options": [],
+    "recommended": null,
+    "decision": null,
+    "drafts": []
+   },
+   "figures": [
+    "+1.1 %",
+    "+5 %",
+    "£1.62",
+    "€1,600",
+    "€1.80",
+    "€1.88",
+    "€1.89",
+    "€1.90",
+    "€1.91",
+    "€5,000"
+   ]
+  },
+  "SC-BOXES -/other:0 @end": {
+   "engine": {
+    "opportunity": 1600,
+    "justified": 0,
+    "spread": 0.010582,
+    "bar": 1.89,
+    "flagged": false,
+    "options": [],
+    "recommended": null,
+    "decision": null,
+    "drafts": []
+   },
+   "figures": [
+    "+1.1 %",
+    "+5 %",
+    "£1.62",
+    "€1,600",
+    "€1.80",
+    "€1.88",
+    "€1.89",
+    "€1.90",
+    "€1.91",
+    "€5,000"
+   ]
+  },
+  "SC-BOXES -/other:1 @end": {
+   "engine": {
+    "opportunity": 1600,
+    "justified": 0,
+    "spread": 0.010582,
+    "bar": 1.89,
+    "flagged": false,
+    "options": [],
+    "recommended": null,
+    "decision": null,
+    "drafts": []
+   },
+   "figures": [
+    "+1.1 %",
+    "+5 %",
+    "£1.62",
+    "€1,600",
+    "€1.80",
+    "€1.88",
+    "€1.89",
+    "€1.90",
+    "€1.91",
+    "€5,000"
+   ]
+  },
+  "SC-BOXES -/reject-then-approve @end": {
+   "engine": {
+    "opportunity": 1600,
+    "justified": 0,
+    "spread": 0.010582,
+    "bar": 1.89,
+    "flagged": false,
+    "options": [],
+    "recommended": null,
+    "decision": null,
+    "drafts": []
+   },
+   "figures": [
+    "+1.1 %",
+    "+5 %",
+    "£1.62",
+    "€1,600",
+    "€1.80",
+    "€1.88",
+    "€1.89",
+    "€1.90",
+    "€1.91",
+    "€5,000"
+   ]
+  },
+  "SC-BOXES -/reject-all-then-accept @end": {
+   "engine": {
+    "opportunity": 1600,
+    "justified": 0,
+    "spread": 0.010582,
+    "bar": 1.89,
+    "flagged": false,
+    "options": [],
+    "recommended": null,
+    "decision": null,
+    "drafts": []
+   },
+   "figures": [
+    "+1.1 %",
+    "+5 %",
+    "£1.62",
+    "€1,600",
+    "€1.80",
+    "€1.88",
+    "€1.89",
+    "€1.90",
+    "€1.91",
+    "€5,000"
+   ]
+  },
+  "SC-BOXES -/accept @end": {
+   "engine": {
+    "opportunity": 1600,
+    "justified": 0,
+    "spread": 0.010582,
+    "bar": 1.89,
+    "flagged": false,
+    "options": [],
+    "recommended": null,
+    "decision": null,
+    "drafts": []
+   },
+   "figures": [
+    "+1.1 %",
+    "+5 %",
+    "£1.62",
+    "€1,600",
+    "€1.80",
+    "€1.88",
+    "€1.89",
+    "€1.90",
+    "€1.91",
+    "€5,000"
+   ]
+  },
+  "SC-PALLETS as played @decision": {
+   "engine": {
+    "opportunity": 17736.983389,
+    "justified": 0,
+    "spread": 0.385645,
+    "bar": 12.4,
+    "flagged": true,
+    "options": [
+     [
+      "H",
+      1000,
+      1200,
+      16736.983389,
+      30
+     ],
+     [
+      "R",
+      17736.983389,
+      4800,
+      0,
+      60
+     ],
+     [
+      "B",
+      26106.983389,
+      9600,
+      0,
+      90
+     ],
+     [
+      "accept",
+      0,
+      0,
+      17736.983389,
+      null
+     ]
+    ],
+    "recommended": "B",
+    "decision": null,
+    "drafts": []
+   },
+   "figures": [
+    "+39 %",
+    "90 days",
+    "£,",
+    "£14.80",
+    "€1.1609",
+    "€12.40",
+    "€12.65",
+    "€17,737",
+    "€17.18"
+   ]
+  },
+  "SC-PALLETS as played @end": {
+   "engine": {
+    "opportunity": 17736.983389,
+    "justified": 0,
+    "spread": 0.385645,
+    "bar": 12.4,
+    "flagged": true,
+    "options": [
+     [
+      "H",
+      1000,
+      1200,
+      16736.983389,
+      30
+     ],
+     [
+      "R",
+      17736.983389,
+      4800,
+      0,
+      60
+     ],
+     [
+      "B",
+      26106.983389,
+      9600,
+      0,
+      90
+     ],
+     [
+      "accept",
+      0,
+      0,
+      17736.983389,
+      null
+     ]
+    ],
+    "recommended": "B",
+    "decision": "B",
+    "drafts": [
+     [
+      "tender_memo",
+      "approved"
+     ]
+    ]
+   },
+   "figures": [
+    "+39 %",
+    "90 days",
+    "£,",
+    "£14.80",
+    "€0",
+    "€1.1609",
+    "€12.40",
+    "€12.65",
+    "€17,737",
+    "€17.18",
+    "€26,107",
+    "€8,370",
+    "€9,600"
+   ]
+  },
+  "SC-PALLETS -/recommended @end": {
+   "engine": {
+    "opportunity": 17736.983389,
+    "justified": 0,
+    "spread": 0.385645,
+    "bar": 12.4,
+    "flagged": true,
+    "options": [
+     [
+      "H",
+      1000,
+      1200,
+      16736.983389,
+      30
+     ],
+     [
+      "R",
+      17736.983389,
+      4800,
+      0,
+      60
+     ],
+     [
+      "B",
+      26106.983389,
+      9600,
+      0,
+      90
+     ],
+     [
+      "accept",
+      0,
+      0,
+      17736.983389,
+      null
+     ]
+    ],
+    "recommended": "B",
+    "decision": null,
+    "drafts": [
+     [
+      "tender_memo",
+      "pending"
+     ]
+    ]
+   },
+   "figures": [
+    "+39 %",
+    "90 days",
+    "£,",
+    "£14.80",
+    "€1.1609",
+    "€12.40",
+    "€12.65",
+    "€17,737",
+    "€17.18"
+   ]
+  },
+  "SC-PALLETS -/other:0 @end": {
+   "engine": {
+    "opportunity": 17736.983389,
+    "justified": 0,
+    "spread": 0.385645,
+    "bar": 12.4,
+    "flagged": true,
+    "options": [
+     [
+      "H",
+      1000,
+      1200,
+      16736.983389,
+      30
+     ],
+     [
+      "R",
+      17736.983389,
+      4800,
+      0,
+      60
+     ],
+     [
+      "B",
+      26106.983389,
+      9600,
+      0,
+      90
+     ],
+     [
+      "accept",
+      0,
+      0,
+      17736.983389,
+      null
+     ]
+    ],
+    "recommended": "B",
+    "decision": null,
+    "drafts": [
+     [
+      "change_request",
+      "pending"
+     ],
+     [
+      "buyer_notice",
+      "pending"
+     ]
+    ]
+   },
+   "figures": [
+    "+39 %",
+    "90 days",
+    "£,",
+    "£14.80",
+    "€1.1609",
+    "€12.40",
+    "€12.65",
+    "€17,737",
+    "€17.18"
+   ]
+  },
+  "SC-PALLETS -/other:1 @end": {
+   "engine": {
+    "opportunity": 17736.983389,
+    "justified": 0,
+    "spread": 0.385645,
+    "bar": 12.4,
+    "flagged": true,
+    "options": [
+     [
+      "H",
+      1000,
+      1200,
+      16736.983389,
+      30
+     ],
+     [
+      "R",
+      17736.983389,
+      4800,
+      0,
+      60
+     ],
+     [
+      "B",
+      26106.983389,
+      9600,
+      0,
+      90
+     ],
+     [
+      "accept",
+      0,
+      0,
+      17736.983389,
+      null
+     ]
+    ],
+    "recommended": "B",
+    "decision": null,
+    "drafts": [
+     [
+      "negotiation_brief",
+      "pending"
+     ]
+    ]
+   },
+   "figures": [
+    "+39 %",
+    "90 days",
+    "£,",
+    "£14.80",
+    "€1.1609",
+    "€12.40",
+    "€12.65",
+    "€17,737",
+    "€17.18"
+   ]
+  },
+  "SC-PALLETS -/reject-then-approve @end": {
+   "engine": {
+    "opportunity": 17736.983389,
+    "justified": 0,
+    "spread": 0.385645,
+    "bar": 12.4,
+    "flagged": true,
+    "options": [
+     [
+      "H",
+      1000,
+      1200,
+      16736.983389,
+      30
+     ],
+     [
+      "R",
+      17736.983389,
+      4800,
+      0,
+      60
+     ],
+     [
+      "B",
+      26106.983389,
+      9600,
+      0,
+      90
+     ],
+     [
+      "accept",
+      0,
+      0,
+      17736.983389,
+      null
+     ]
+    ],
+    "recommended": "B",
+    "decision": null,
+    "drafts": [
+     [
+      "negotiation_brief",
+      "pending"
+     ]
+    ]
+   },
+   "figures": [
+    "+39 %",
+    "90 days",
+    "£,",
+    "£14.80",
+    "€1.1609",
+    "€12.40",
+    "€12.65",
+    "€17,737",
+    "€17.18"
+   ]
+  },
+  "SC-PALLETS -/reject-all-then-accept @end": {
+   "engine": {
+    "opportunity": 17736.983389,
+    "justified": 0,
+    "spread": 0.385645,
+    "bar": 12.4,
+    "flagged": true,
+    "options": [
+     [
+      "H",
+      1000,
+      1200,
+      16736.983389,
+      30
+     ],
+     [
+      "R",
+      17736.983389,
+      4800,
+      0,
+      60
+     ],
+     [
+      "B",
+      26106.983389,
+      9600,
+      0,
+      90
+     ],
+     [
+      "accept",
+      0,
+      0,
+      17736.983389,
+      null
+     ]
+    ],
+    "recommended": "B",
+    "decision": null,
+    "drafts": [
+     [
+      "variance_memo",
+      "pending"
+     ]
+    ]
+   },
+   "figures": [
+    "+39 %",
+    "90 days",
+    "£,",
+    "£14.80",
+    "€1.1609",
+    "€12.40",
+    "€12.65",
+    "€17,737",
+    "€17.18"
+   ]
+  },
+  "SC-PALLETS -/accept @end": {
+   "engine": {
+    "opportunity": 17736.983389,
+    "justified": 0,
+    "spread": 0.385645,
+    "bar": 12.4,
+    "flagged": true,
+    "options": [
+     [
+      "H",
+      1000,
+      1200,
+      16736.983389,
+      30
+     ],
+     [
+      "R",
+      17736.983389,
+      4800,
+      0,
+      60
+     ],
+     [
+      "B",
+      26106.983389,
+      9600,
+      0,
+      90
+     ],
+     [
+      "accept",
+      0,
+      0,
+      17736.983389,
+      null
+     ]
+    ],
+    "recommended": "B",
+    "decision": null,
+    "drafts": [
+     [
+      "variance_memo",
+      "pending"
+     ]
+    ]
+   },
+   "figures": [
+    "+39 %",
+    "90 days",
+    "£,",
+    "£14.80",
+    "€1.1609",
+    "€12.40",
+    "€12.65",
+    "€17,737",
+    "€17.18"
+   ]
+  },
+  "SC-SHOES as played @decision": {
+   "engine": {
+    "opportunity": 11550,
+    "justified": 0,
+    "spread": 0.268293,
+    "bar": 61.5,
+    "flagged": true,
+    "options": [
+     [
+      "H",
+      11550,
+      1200,
+      0,
+      30
+     ],
+     [
+      "R",
+      11550,
+      2400,
+      0,
+      60
+     ],
+     [
+      "B",
+      15978,
+      9600,
+      0,
+      90
+     ],
+     [
+      "accept",
+      0,
+      0,
+      11550,
+      null
+     ]
+    ],
+    "recommended": "H",
+    "decision": null,
+    "drafts": []
+   },
+   "figures": [
+    "+27 %",
+    "90 days",
+    "€11,550",
+    "€61.50",
+    "€78.00"
+   ]
+  },
+  "SC-SHOES as played @end": {
+   "engine": {
+    "opportunity": 11550,
+    "justified": 0,
+    "spread": 0.268293,
+    "bar": 61.5,
+    "flagged": true,
+    "options": [
+     [
+      "H",
+      11550,
+      1200,
+      0,
+      30
+     ],
+     [
+      "R",
+      11550,
+      2400,
+      0,
+      60
+     ],
+     [
+      "B",
+      15978,
+      9600,
+      0,
+      90
+     ],
+     [
+      "accept",
+      0,
+      0,
+      11550,
+      null
+     ]
+    ],
+    "recommended": "H",
+    "decision": "H",
+    "drafts": [
+     [
+      "change_request",
+      "approved"
+     ],
+     [
+      "buyer_notice",
+      "approved"
+     ]
+    ]
+   },
+   "figures": [
+    "+27 %",
+    "90 days",
+    "€0",
+    "€1,200",
+    "€11,550",
+    "€61.50",
+    "€78.00"
+   ]
+  },
+  "SC-SHOES -/recommended @end": {
+   "engine": {
+    "opportunity": 11550,
+    "justified": 0,
+    "spread": 0.268293,
+    "bar": 61.5,
+    "flagged": true,
+    "options": [
+     [
+      "H",
+      11550,
+      1200,
+      0,
+      30
+     ],
+     [
+      "R",
+      11550,
+      2400,
+      0,
+      60
+     ],
+     [
+      "B",
+      15978,
+      9600,
+      0,
+      90
+     ],
+     [
+      "accept",
+      0,
+      0,
+      11550,
+      null
+     ]
+    ],
+    "recommended": "H",
+    "decision": null,
+    "drafts": [
+     [
+      "change_request",
+      "pending"
+     ],
+     [
+      "buyer_notice",
+      "pending"
+     ]
+    ]
+   },
+   "figures": [
+    "+27 %",
+    "90 days",
+    "€11,550",
+    "€61.50",
+    "€78.00"
+   ]
+  },
+  "SC-SHOES -/other:0 @end": {
+   "engine": {
+    "opportunity": 11550,
+    "justified": 0,
+    "spread": 0.268293,
+    "bar": 61.5,
+    "flagged": true,
+    "options": [
+     [
+      "H",
+      11550,
+      1200,
+      0,
+      30
+     ],
+     [
+      "R",
+      11550,
+      2400,
+      0,
+      60
+     ],
+     [
+      "B",
+      15978,
+      9600,
+      0,
+      90
+     ],
+     [
+      "accept",
+      0,
+      0,
+      11550,
+      null
+     ]
+    ],
+    "recommended": "H",
+    "decision": null,
+    "drafts": [
+     [
+      "negotiation_brief",
+      "pending"
+     ]
+    ]
+   },
+   "figures": [
+    "+27 %",
+    "90 days",
+    "€11,550",
+    "€61.50",
+    "€78.00"
+   ]
+  },
+  "SC-SHOES -/other:1 @end": {
+   "engine": {
+    "opportunity": 11550,
+    "justified": 0,
+    "spread": 0.268293,
+    "bar": 61.5,
+    "flagged": true,
+    "options": [
+     [
+      "H",
+      11550,
+      1200,
+      0,
+      30
+     ],
+     [
+      "R",
+      11550,
+      2400,
+      0,
+      60
+     ],
+     [
+      "B",
+      15978,
+      9600,
+      0,
+      90
+     ],
+     [
+      "accept",
+      0,
+      0,
+      11550,
+      null
+     ]
+    ],
+    "recommended": "H",
+    "decision": null,
+    "drafts": [
+     [
+      "tender_memo",
+      "pending"
+     ]
+    ]
+   },
+   "figures": [
+    "+27 %",
+    "90 days",
+    "€11,550",
+    "€61.50",
+    "€78.00"
+   ]
+  },
+  "SC-SHOES -/reject-then-approve @end": {
+   "engine": {
+    "opportunity": 11550,
+    "justified": 0,
+    "spread": 0.268293,
+    "bar": 61.5,
+    "flagged": true,
+    "options": [
+     [
+      "H",
+      11550,
+      1200,
+      0,
+      30
+     ],
+     [
+      "R",
+      11550,
+      2400,
+      0,
+      60
+     ],
+     [
+      "B",
+      15978,
+      9600,
+      0,
+      90
+     ],
+     [
+      "accept",
+      0,
+      0,
+      11550,
+      null
+     ]
+    ],
+    "recommended": "H",
+    "decision": null,
+    "drafts": [
+     [
+      "negotiation_brief",
+      "pending"
+     ]
+    ]
+   },
+   "figures": [
+    "+27 %",
+    "90 days",
+    "€11,550",
+    "€61.50",
+    "€78.00"
+   ]
+  },
+  "SC-SHOES -/reject-all-then-accept @end": {
+   "engine": {
+    "opportunity": 11550,
+    "justified": 0,
+    "spread": 0.268293,
+    "bar": 61.5,
+    "flagged": true,
+    "options": [
+     [
+      "H",
+      11550,
+      1200,
+      0,
+      30
+     ],
+     [
+      "R",
+      11550,
+      2400,
+      0,
+      60
+     ],
+     [
+      "B",
+      15978,
+      9600,
+      0,
+      90
+     ],
+     [
+      "accept",
+      0,
+      0,
+      11550,
+      null
+     ]
+    ],
+    "recommended": "H",
+    "decision": null,
+    "drafts": [
+     [
+      "variance_memo",
+      "pending"
+     ]
+    ]
+   },
+   "figures": [
+    "+27 %",
+    "90 days",
+    "€11,550",
+    "€61.50",
+    "€78.00"
+   ]
+  },
+  "SC-SHOES -/accept @end": {
+   "engine": {
+    "opportunity": 11550,
+    "justified": 0,
+    "spread": 0.268293,
+    "bar": 61.5,
+    "flagged": true,
+    "options": [
+     [
+      "H",
+      11550,
+      1200,
+      0,
+      30
+     ],
+     [
+      "R",
+      11550,
+      2400,
+      0,
+      60
+     ],
+     [
+      "B",
+      15978,
+      9600,
+      0,
+      90
+     ],
+     [
+      "accept",
+      0,
+      0,
+      11550,
+      null
+     ]
+    ],
+    "recommended": "H",
+    "decision": null,
+    "drafts": [
+     [
+      "variance_memo",
+      "pending"
+     ]
+    ]
+   },
+   "figures": [
+    "+27 %",
+    "90 days",
+    "€11,550",
+    "€61.50",
+    "€78.00"
+   ]
+  }
+ }
+}
