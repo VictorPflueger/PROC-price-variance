@@ -53,8 +53,8 @@ export async function launchBrowser() {
 }
 
 /**
- * Serves `root` on 127.0.0.1:`port`. Paths in `blockLocal` (prefixes) answer 404, to simulate a
- * missing file. Returns { base, blockLocal, close }.
+ * Serves `root` on 127.0.0.1:`port` (0: any free port). Paths in `blockLocal` (prefixes) answer 404,
+ * to simulate a missing file. Returns { base, blockLocal, close }.
  */
 export async function serveStatic(root, port) {
   const blockLocal = new Set();
@@ -76,7 +76,7 @@ export async function serveStatic(root, port) {
     server.once("error", reject);
     server.listen(port, "127.0.0.1", resolve);
   });
-  return { base: `http://127.0.0.1:${port}/`, blockLocal, close: () => new Promise((r) => server.close(r)) };
+  return { base: `http://127.0.0.1:${server.address().port}/`, blockLocal, close: () => new Promise((r) => server.close(r)) };
 }
 
 /** Console noise that blocked external requests cause in every test. */
@@ -91,4 +91,31 @@ export const REQUIRE_VICI = process.argv.includes("--require-vici") || process.e
 /** A ViciDesign checkout: the folder in VICI_DIR, or ../ViciDesign next to this repository. */
 export function viciDir() {
   return [process.env.VICI_DIR, path.resolve(APP_ROOT, "..", "ViciDesign")].filter(Boolean).find((d) => existsSync(path.join(d, "scripts", "lib", "guide.mjs"))) || null;
+}
+
+/**
+ * A page of the app in a fresh browser context: every request to another host is aborted and listed
+ * in page.external, page errors and console errors in page.errors. dark: the visitor's dark choice,
+ * made before the page loads (the page opens light otherwise). Waits until the case has played up to
+ * the person's first decision (html[data-boot="ready"]).
+ */
+export async function openApp(browser, base, { width = 1280, height = 720, dark = false, query = "", route = null } = {}) {
+  const context = await browser.newContext({ viewport: { width, height } });
+  if (dark) await context.addInitScript(() => { try { localStorage.setItem("vc-theme", "dark"); } catch { /* no storage */ } });
+  const page = await context.newPage();
+  page.external = [];
+  page.errors = [];
+  const origin = new URL(base).origin;
+  await context.route("**/*", async (r) => {
+    const u = r.request().url();
+    if (u.startsWith(origin) || u.startsWith("data:") || u.startsWith("blob:")) return r.continue();
+    if (route && (await route(r))) return;
+    page.external.push(u);
+    return r.abort("blockedbyclient");
+  });
+  page.on("pageerror", (e) => page.errors.push(String(e.message || e)));
+  page.on("console", (m) => { if (m.type() === "error" && !NETWORK_NOISE.test(m.text())) page.errors.push(m.text()); });
+  await page.goto(base + query);
+  await page.waitForSelector('html[data-boot="ready"]', { timeout: 20000 });
+  return page;
 }

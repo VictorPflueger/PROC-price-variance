@@ -1,33 +1,40 @@
 # Vici, copied into this prototype
 
-These files come unchanged from Vici, Victor Pflüger's design system
-(<https://victorpflueger.github.io/ViciDesign/index.html>), from its main branch at commit **`b2c302c`**
-(20 November 2026), on the way to Vici 2.0: the How it works guide (`vc-guide`), the 2.0 byline, the
-key-figure rule with `vc-stat__was` (added for this prototype, ViciDesign#11), Presenting step by step
-with Play, Your turn, `vc-attention` and `--vc-step-fill` (ViciDesign#15), the AI notice and the
-prototype brief this prototype follows. Its files still call themselves 1.0.0 until 2.0 is released.
-The prototype loads them from here rather than from a CDN, so every page is served from this site alone.
+These files come unchanged from Vici 2.0, Victor Pflüger's design system
+(<https://victorpflueger.github.io/ViciDesign/index.html>), from its main branch at commit **`bc5a0e6`**
+(7 December 2026, package version 2.0.0; no 2.0 tag exists yet). They give the page its screen as an
+exhibit (`vc-screen`, the band, the claim, key figures, numbered exhibits, the decision bar and the
+byline), the How it works guide, the live-run dialog (`vc-live`) and the AI notice. The prototype loads
+them from here rather than from a CDN, so every page is served from this site alone.
+
+Vici's whole `dist/` and `assets/` folders are copied, as the rebuild asks, so nothing it may load later
+is missing. The page itself uses the files in the first rows.
 
 | File here | What it is |
 |---|---|
-| `dist/vici.min.css` | Vici's stylesheet: tokens, light and dark theme, components, icons |
-| `dist/vici.js` | Vici's small script: theme toggle, tooltips, the How it works guide and the behaviours of its components |
+| `dist/vici.min.css` | Vici's stylesheet: tokens, light and dark theme, components, icons (the page loads this one) |
+| `dist/vici.css` | The same stylesheet, not minified |
+| `dist/vici-tokens.css` | The tokens alone, as CSS custom properties |
+| `dist/vici-icons.svg` | Vici's icons as one SVG sprite |
+| `dist/vici-theme.js` | Sets the theme before the page is drawn |
+| `dist/vici.js` | Vici's small script: theme toggle, tooltips, the guide, the live dialog, figures |
 | `dist/tokens.json` | Vici's token values, light and dark, for scripts and tests (the colour checks read it) |
-| `assets/fonts/*.woff2` | Bricolage Grotesque, Inter, JetBrains Mono and Vici Mask, as the stylesheet expects them |
-| `assets/fonts/OFL-*.txt` | The SIL Open Font License of each font family |
-| `assets/marks/linkedin.png` | LinkedIn's [in] logo, as LinkedIn publishes it |
-| `assets/marks/README.md` | Where the marks come from and how they may be used (it also names marks this copy leaves out) |
-| `assets/brand/portrait-96.jpg` | Victor's portrait, 96 × 96 px, for the byline |
+| `assets/fonts/**` | Source Serif 4, Source Sans 3 and Source Code Pro, with the SIL Open Font License of each family |
+| `assets/marks/**` | Platform marks as their owners publish them (LinkedIn, GitHub), with where they come from |
+| `assets/brand/**` | Victor's portrait and the Vici brand icons |
+| `assets/logo/**` | Vici's logos |
+| `assets/docs/**` | The scripts and styles of Vici's own documentation site |
 | `LICENSE` | Vici's licence |
+
+A `*` in a name stands for any file name, `**` for any depth of folders.
 
 Keep the folder structure: the stylesheet finds the fonts at `../assets/fonts/`. Never edit these
 files; a fix belongs in Vici, and comes here with its next release. `tests/vici.mjs` compares every
 file with ViciDesign at the commit above.
 
-**Licence.** `LICENSE` covers all of it: Vici's code and its Vici Mask font are MIT-licensed;
-Bricolage Grotesque, Inter and JetBrains Mono are under the SIL Open Font License; Victor Pflüger's
-name, portrait and logo are reserved for his own use; LinkedIn's logo belongs to LinkedIn.
+**Licence.** `LICENSE` covers all of it: Vici's code is MIT-licensed;
+Source Serif 4, Source Sans 3 and Source Code Pro are under the SIL Open Font License; Victor Pflüger's
+name, portrait and logo are reserved for his own use; LinkedIn's and GitHub's marks belong to them.
 
-**Updating.** When Vici 2.0 is tagged, copy the same files from that release (from its `dist/` and
-`assets/` folders, and `LICENSE`) over these, change the commit above and in the GitHub Actions
-workflow, then run the tests and look at the page in light and dark.
+**Updating.** When Vici is tagged, copy its `dist/` and `assets/` folders and `LICENSE` over these,
+change the commit above and in the tests workflow, then run the tests and look at the page in light and dark.
