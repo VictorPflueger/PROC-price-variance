@@ -7,7 +7,8 @@ Scope: Price Variance Agent rebuilt as a Vici 2.0 exhibit at ViciDesign bc5a0e6,
 Copy this file to history/GATES.md in the repository, then write the history/*.mjs oracles it names (pilots write them; later threads copy the pilot's and adapt). Lint before working: node <unlazy>/scripts/gate-lint.mjs history/GATES.md. Run with --root . --cwd . from the repo root, ViciDesign cloned at ../ViciDesign at the pin.
 
 Row: kind prototype; card icon trend-down; language en-GB; live branch main.
-Notes: Shares the agent shell with Rebate Hunter: reuse the pilot's mapping (history/MAPPING.md in Rebate Hunter) rather than solving it again. Play walk in js/app.js. fx-snapshot.yml workflow must keep working. CI pins ViciDesign b2c302c.
+Notes: Shares the agent shell with Rebate Hunter: reuse the pilot's mapping (history/MAPPING.md in Rebate Hunter) rather than solving it again. Play walk in js/app.js. fx-snapshot.yml workflow must keep working. CI pinned ViciDesign b2c302c at the base.
+Oracle notes: G6 is history/layout.mjs (the band, the claim with its mark, the bar and the byline in view, the exhibits and every option above the bar, 756 screens); tests/vici.mjs and tests/showcase.mjs check the band's parts, the key figures and the numbered exhibits. G12 is history/no-test-dropped.mjs. G13 is tests/docs.mjs (no Play, nothing moves by itself, version 3.0.0 in the page, README and DESIGN). G9 also captures the KPI figures; the base's capture is history/case-before.json.
 
 - [ ] G1: vici/dist and vici/assets equal ViciDesign's at the pinned commit, byte for byte, and ../ViciDesign is at that commit
   CHECK: sh -c 'test "$(git -C ../ViciDesign rev-parse HEAD)" = bc5a0e6c168528a2f8efdf2c28bbffa9fde5f235 && diff -r vici/dist ../ViciDesign/dist && diff -r vici/assets ../ViciDesign/assets && echo VICI PINNED OK'
@@ -25,18 +26,18 @@ Notes: Shares the agent shell with Rebate Hunter: reuse the pilot's mapping (his
   EVIDENCE: pending
 
 - [ ] G4: The guide's browser test passes
-  CHECK: node ../ViciDesign/scripts/check-guide-render.mjs . index.html
+  CHECK: sh -c 'NODE_PATH="$(npm root -g)" VICI_DIR=../ViciDesign node history/guide-check.mjs'
   EXPECT: GUIDE BEHAVIOUR OK
   EVIDENCE: pending
 
 - [ ] G5: Idle gate: on every step, 30 s without input leaves the step, aria-current and the claim unchanged and shows no countdown; a planted auto-advance is caught (positive control)
-  CHECK: node history/idle-gate.mjs
+  CHECK: sh -c 'NODE_PATH="$(npm root -g)" VICI_DIR=../ViciDesign node history/idle-gate.mjs'
   EXPECT: IDLE GATE OK
   EVIDENCE: pending
 
 - [ ] G6: First view at 1280 x 720 shows the band (name, icon, SIMULATION or LIVE vc-tag, vc-stepper with aria-current=step, How it works, theme toggle), the h1.vc-claim with a mark, 2 to 4 data-vc-kpi in a vc-figures row top right, a numbered vc-exhibit with one is-point and a source line, and the vc-turn decision bar; the byline ends the page
-  CHECK: node history/exhibit-layout.mjs
-  EXPECT: EXHIBIT LAYOUT OK
+  CHECK: sh -c 'NODE_PATH="$(npm root -g)" VICI_DIR=../ViciDesign node history/layout.mjs'
+  EXPECT: LAYOUT OK
   EVIDENCE: pending
 
 - [ ] G7: The guide opens on start, has one table row per key figure (name as on screen, what it measures, value) and ends in a presenter's script of 3 to 7 timed steps
@@ -45,7 +46,7 @@ Notes: Shares the agent shell with Rebate Hunter: reuse the pilot's mapping (his
   EVIDENCE: pending
 
 - [ ] G8: Every decision moves at least one key figure through Vici.figure
-  CHECK: node history/decisions-move-figures.mjs
+  CHECK: sh -c 'NODE_PATH="$(npm root -g)" VICI_DIR=../ViciDesign node history/decisions-move-figures.mjs'
   EXPECT: DECISIONS MOVE FIGURES OK
   EVIDENCE: pending
 
@@ -55,27 +56,27 @@ Notes: Shares the agent shell with Rebate Hunter: reuse the pilot's mapping (his
   EVIDENCE: pending
 
 - [ ] G10: storedKeyProblems and recordIdProblems report nothing over a full simulated run in a fresh browser, with a planted key and a planted id caught first
-  CHECK: node history/run-checks.mjs
+  CHECK: sh -c 'NODE_PATH="$(npm root -g)" VICI_DIR=../ViciDesign node history/run-checks.mjs'
   EXPECT: RUN CHECKS OK
   EVIDENCE: pending
 
 - [ ] G11: The prototype's own suites all pass
-  CHECK: node tests/run-all.mjs
-  EXPECT: ALL SUITES
+  CHECK: sh -c 'NODE_PATH="$(npm root -g)" VICI_DIR=../ViciDesign node tests/run-all.mjs --require-vici'
+  EXPECT: ALL SUITES PASSED
   EVIDENCE: pending
 
 - [ ] G12: No test file deleted, no suite dropped from run-all, no skip/only added, compared with the base commit in history/base.txt
-  CHECK: node history/tests-kept.mjs
-  EXPECT: TESTS KEPT OK
+  CHECK: node history/no-test-dropped.mjs
+  EXPECT: NO TEST DROPPED
   EVIDENCE: pending
 
 - [ ] G13: README, DESIGN.md and every DEMO_SCRIPT* describe the 2.0 page (no Play, the new layout) and name the new major version, which is greater than the base's
-  CHECK: node history/docs-version.mjs
-  EXPECT: DOCS VERSION OK
+  CHECK: node tests/docs.mjs
+  EXPECT: DOCS OK
   EVIDENCE: pending
 
 - [ ] G14: Screenshots at 1920x1080, 1280x720 and 375 px, light and dark (both languages where it plays in two), are in history/screens/ and on the PR
-  CHECK: node history/screens.mjs
+  CHECK: sh -c 'NODE_PATH="$(npm root -g)" VICI_DIR=../ViciDesign node history/screens.mjs'
   EXPECT: SCREENS OK
   EVIDENCE: pending
 

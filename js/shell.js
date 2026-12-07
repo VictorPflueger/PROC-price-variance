@@ -157,7 +157,8 @@ export function createShell(o) {
     if (note !== undefined) tile.querySelector(".vc-stat__note").textContent = note;
     if (value === undefined) return;
     const el = tile.querySelector(".vc-stat__value");
-    const key = JSON.stringify([value, was || null]);
+    // A mark counts: a clock a decision stops keeps its time, and the highlighter still shows it stopped.
+    const key = JSON.stringify([value, was || null, !!mark]);
     if (shown.get(name) === key) return;
     const first = !shown.has(name);
     shown.set(name, key);

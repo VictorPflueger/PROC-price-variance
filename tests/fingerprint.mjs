@@ -34,6 +34,7 @@ const UNCHANGED = [
 const CHANGED_ON_PURPOSE = {
   "js/keystore.js": { sha256: "d3c3486e374eb7344fd9ed0dd2119bf3a526a98cd9fbbc4059f5a321794eafee", why: "the API key is held in memory only (Vici: Nothing is kept)" },
   "js/source_health.js": { sha256: "6fa9696ac12cb12ae1e79d6b726272342768316fbb1f1c3dd62972e0d4738414", why: "failed sources are remembered in memory only (Vici: Nothing is kept)" },
+  "js/config.js (version masked)": { sha256: "bc8693767825577dcadbb640f07e86a7579e90668289f66a14b8001b37821af9", why: "the storage keys went with storage itself (Vici: Nothing is kept); the models, prices and caps are 1.0.0's" },
   "js/theme.js": { sha256: null, why: "Vici 2.0's vici/dist/vici-theme.js sets the theme before the page is drawn" }
 };
 const sha = (s) => createHash("sha256").update(s).digest("hex");

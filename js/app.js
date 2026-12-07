@@ -68,8 +68,9 @@ export async function start() {
       live: "A live run: Claude works on your key, the engine computes every figure, and nothing is sent without your approval."
     }
   });
-  // Tip to decision: from the tip on screen (the guide closed) to the person's decision.
-  clock = shell.createClock((text) => shell.setKpi("Tip to decision", { value: text.replace(/^0(\d:)/, "$1") }));
+  // Tip to decision: from the tip on screen (the guide closed) to the person's decision. The decision stops
+  // it, and Vici.figure draws the highlighter across the time it stopped at: every decision moves it.
+  clock = shell.createClock((text, running) => shell.setKpi("Tip to decision", { value: text.replace(/^0(\d:)/, "$1"), mark: !running && clock?.elapsedMs() > 0 }));
 
   bus.onAny((ev) => {
     if (!ev.run_id || ev.run_id !== S.runId) return;
