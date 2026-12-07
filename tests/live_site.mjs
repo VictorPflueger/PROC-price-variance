@@ -76,7 +76,10 @@ async function simulationRun() {
     const turn = (await page.locator("#move").innerText().catch(() => "")).replace(/\s+/g, " ").trim();
     if (!/^Your turn /.test(turn) || !(await page.locator("#move #approve-recommended.vc-attention").count())) found.push(`the decision bar shows no Your turn with the recommended approval marked ("${turn}")`);
     await page.click("#move #approve-recommended");
-    await page.keyboard.press("5");
+    // The decision bar offers the drafts once the decision is in; on a slow runner a key pressed before
+    // that finds step 5 still locked, so the test takes the bar's own Next.
+    await page.locator("#move #go").waitFor({ timeout: 30000 });
+    await page.click("#move #go");
     await page.waitForFunction(() => document.querySelectorAll(".draft").length >= 2, null, { timeout: 60000 });
     for (let i = 0; i < 2; i += 1) {
       await page.locator(".draft[data-status='pending'] .draft-actions .vc-button:not(.vc-button--ghost)").first().click();
