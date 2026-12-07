@@ -38,7 +38,7 @@ const check = (ok, what) => standards.push([!!ok, what]);
 
 // ---- the checks can fail ----------------------------------------------------------------------------
 control(guideProblems(html.replace(/<dialog\b[^>]*vc-guide[\s\S]*?<\/dialog>/, "")).length > 0, "control: guideProblems catches a page without the guide");
-control(guideProblems(html.replace('<div class="kpis"', '<p class="vc-stat" data-vc-kpi="Orders checked">32</p><div class="kpis"')).some((p) => /Orders checked/.test(p)), "control: guideProblems catches a key figure the How it works chapter never explains");
+control(guideProblems(html.replace('<div class="vc-figures"', '<div class="vc-stat" data-vc-kpi="Orders checked"><p class="vc-stat__value">32</p></div><div class="vc-figures"')).some((p) => /Orders checked/.test(p)), "control: guideProblems catches a key figure the How it works chapter never explains");
 control(bylineProblems(html.replace(/href="https:\/\/victorpflueger\.github\.io\/VIP\/index\.html"/, 'href="#"')).length > 0, "control: bylineProblems catches a byline without the website link");
 control(writingProblems(page(["Lyon pays more — much more."])).length > 0 && writingProblems(page(["A seamless decision."])).length > 0, "control: writingProblems catches an em dash and a stock word");
 control(aiNoticeProblems(html.split(AI_NOTICE.en).join("An assistant")).length > 0 && !aiNoticeProblems('<meta http-equiv="Content-Security-Policy" content="connect-src \'none\'"><p>Replay</p>').length, "control: aiNoticeProblems catches a live page that never says it is an AI, and leaves a page that cannot run live alone");
@@ -48,23 +48,26 @@ const g = guideProblems(html);
 check(!g.length, `the guide follows Vici's standard, a row in How it works for each key figure included${g.length ? `: ${g.join("; ")}` : ""}`);
 check(/<h2 class="vc-dialog__title" id="guide-title">How the prototype works<\/h2>/.test(html), "the guide is titled How the prototype works");
 const kpis = [...html.matchAll(/\bdata-vc-kpi="([^"]+)"/g)].map((m) => m[1]);
-check(kpis.join("|") === "Unexplained a year|Highest vs best price|Tip → decision|Session cost", `the header marks its four key figures (${kpis.join(", ")})`);
+check(kpis.join("|") === "Unexplained a year|Highest vs best price|Tip to decision|Session cost", `the header marks its four key figures (${kpis.join(", ")})`);
 const b = bylineProblems(html);
 check(!b.length, `the byline follows Vici's standard${b.length ? `: ${b.join("; ")}` : ""}`);
 const w = writingProblems(html);
 check(!w.length, `index.html keeps Vici's writing rules${w.length ? `: ${w.join("; ")}` : ""}`);
 const a = aiNoticeProblems(html);
 check(canRunLive(html) && !a.length, `the page can start a live run and says "${AI_NOTICE.en}"${a.length ? `: ${a.join("; ")}` : ""}`);
-// Beside the control that starts a live run, in a lilac tag: Start agent, and the live card's own start.
-const tag = `<span class="vc-tag vc-tag--feature ai-notice"><span class="vc-icon vc-icon--sparkle" aria-hidden="true"></span>${AI_NOTICE.en}</span>`;
-check(new RegExp(`id="start" data-vc-live>[\\s\\S]{0,160}</button>\\s*${tag.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`).test(html), "the AI notice stands in a lilac tag right beside Start agent, which can start a live run");
-check(/<section class="start-card start-card--live"[\s\S]*?vc-tag--feature ai-notice-full[\s\S]*?You are interacting with an AI system[\s\S]*?id="live-start" data-vc-live/.test(html), "the live card says it too, in a lilac tag above its key and its start button");
-check(/<html lang="en-GB">/.test(html), 'the page is marked lang="en-GB"');
-const header = (html.match(/<header class="app-header">[\s\S]*?<\/header>/) || [""])[0];
-check(/<span class="vc-tag vc-tag--lg mode-tag"[^>]*><span id="mode-text">SIMULATION<\/span><\/span>/.test(header) && /"LIVE"/.test(read("js/app.js")), "the header says SIMULATION, or LIVE during a live run, in capitals");
-const strip = (html.match(/<\/header>\s*<div class="intro">([\s\S]*?)<\/div>\s*<nav/) || [])[1] || "";
-check(/<p class="intro-text">[^<]{40,180}fictional[^<]*<\/p>/.test(strip) && /class="vc-byline"/.test(strip), "one sentence under the header says what the prototype does and that its data is fictional, beside the byline");
-check((html.match(/class="vc-byline"/g) || []).length === 1, "the page carries one byline");
+// Beside the control that starts a live run, in a lilac tag: Run it live, and the live dialog's own start.
+const tag = `<span class="vc-tag vc-tag--feature"><span class="vc-icon vc-icon--sparkle" aria-hidden="true"></span>${AI_NOTICE.en}</span>`;
+const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+check(new RegExp(`id="run-live" data-vc-live>[\\s\\S]{0,160}</button>\\s*${esc(tag)}`).test(html), "the AI notice stands in a lilac tag right beside Run it live, which opens the live run");
+check(new RegExp(`<dialog class="vc-dialog vc-live" id="live"[\\s\\S]*?${esc(tag)}\\s*<button[^>]*id="live-start" data-vc-live disabled>`).test(html), "the live dialog says it too, in a lilac tag right before its start button, which starts disabled");
+check(/<html lang="en-GB"[ >]/.test(html), 'the page is marked lang="en-GB"');
+const header = (html.match(/<header class="vc-header">[\s\S]*?<\/header>/) || [""])[0];
+check(/<span class="vc-tag vc-tag--lg" id="mode-tag"[^>]*><span id="mode-text">SIMULATION<\/span><\/span>/.test(header) && /"LIVE"/.test(read("js/app.js") + read("js/shell.js")), "the header says SIMULATION, or LIVE during a live run, in capitals");
+check(/<ol class="vc-stepper" id="steps"/.test(header), "the band carries the stepper");
+const headHtml = (html.match(/<section class="vc-screen__head"[\s\S]*?<\/section>/) || [""])[0];
+check(/<h1 class="vc-claim"[^>]*>[^<]*<mark>[^<]+<\/mark>/.test(headHtml) && /<p>[^<]{40,180}fictional[^<]*<\/p>/.test(headHtml), "the head holds the claim with its figure and one sentence that says what the prototype does and that its data is fictional");
+const foot = (html.match(/<footer class="vc-screen__foot"[\s\S]*?<\/footer>/) || [""])[0];
+check(/class="vc-byline"/.test(foot) && (html.match(/class="vc-byline"/g) || []).length === 1, "the page carries one byline, at its end");
 
 // ---- every sentence the presenter writes, for the six cases along every decision path ----------------
 const sandbox = { window: {} };
@@ -137,7 +140,7 @@ const ours = files.filter((f) => f !== "vici/README.md");
 const differ = ours.filter((f) => { const there = path.join(dir, f.slice("vici/".length)); return !existsSync(there) || !readFileSync(there).equals(readFileSync(path.join(APP_ROOT, f))); });
 check(ours.length >= 18 && !differ.length, `the ${ours.length} files in vici/ equal ViciDesign's byte for byte${differ.length ? `: ${differ.join(", ")} differ` : ""}`);
 const listed = [...read("vici/README.md").matchAll(/^\| `([^`]+)` \|/gm)].map((m) => m[1]);
-const unlisted = ours.filter((f) => !listed.some((l) => (l.includes("*") ? new RegExp(`^${l.replace(/[.]/g, "\\.").replace(/\*/g, "[^/]*")}$`).test(f.slice(5)) : f.slice(5) === l)));
+const unlisted = ours.filter((f) => !listed.some((l) => (l.endsWith("/**") ? f.slice(5).startsWith(l.slice(0, -2)) : l.includes("*") ? new RegExp(`^${l.replace(/[.]/g, "\\.").replace(/\*/g, "[^/]*")}$`).test(f.slice(5)) : f.slice(5) === l)));
 check(!unlisted.length, `vici/README.md lists every file it holds${unlisted.length ? `: ${unlisted.join(", ")} missing` : ""}`);
 
 let failed = 0;

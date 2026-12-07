@@ -4,8 +4,9 @@
 //            key figures and the five steps as the page does
 //   script   DEMO_SCRIPT.md walks the guide's talk track: the same five steps in the same order, each
 //            with its minutes, and the same sentence to say, figure for figure
-//   play     README.md, DEMO_SCRIPT.md and the guide's presenting chapter say the page plays by itself,
-//            stops where you act with Your turn (the two documents), and that Space pauses it
+//   still    README.md, DEMO_SCRIPT.md and the guide's presenting chapter say nothing moves by itself,
+//            the two documents that the bar's Your turn marks where you decide, and none says the page
+//            plays, or that Space pauses it (Play went in 3.0.0); every document names version 3.0.0
 //   figures  every euro amount and percentage in README.md and DEMO_SCRIPT.md is one the engine
 //            computes for the six cases (the cost cap aside), and the guide's own figures in index.html
 //            are the gloves case's
@@ -18,9 +19,9 @@ import { APP_ROOT } from "./lib/harness.mjs";
 
 const LIVE_URL = "https://victorpflueger.github.io/PROC-price-variance/";
 const DOCS = ["README.md", "DEMO_SCRIPT.md", "DESIGN.md", "DATA_SOURCES.md", "tests/README.md", "vici/README.md"];
-const KPIS = ["Unexplained a year", "Highest vs best price", "Tip → decision", "Session cost"];
+const KPIS = ["Unexplained a year", "Highest vs best price", "Tip to decision", "Session cost"];
 const STEPS = ["The tip", "Like for like", "The gap", "Your decision", "The drafts"];
-const ALLOWED = new Set(["€3", "€3.00"]); // the live run's cost cap, a setting rather than a result
+const ALLOWED = new Set(["€3", "€3.00", "€0.50"]); // the live run's cost cap and its lowest choice, settings rather than results
 const results = [];
 const check = (ok, what) => results.push([!!ok, what]);
 const read = (f) => readFileSync(path.join(APP_ROOT, f), "utf8");
@@ -67,9 +68,9 @@ const unknown = (doc) => [...norm(doc).replace(/```[\s\S]*?```/g, "").matchAll(/
 check(unknown("Lyon pays €9.80 against €6.90: €99,999 a year.").join() === "€99,999", "control: a euro amount the engine never computes is caught, and its own figures pass");
 const say = (doc) => [...doc.matchAll(/^\d\.\s+\*\*(.+?)\*\*.*?\((\d+) min\)\s*\n\s*>?\s*“(.+?)”/gm)].map((m) => ({ step: m[1].replace(/[.:].*$/, "").trim(), min: Number(m[2]), say: norm(m[3]) }));
 check(say("1. **The tip.** Point at the figures. (1 min)\n   “Say this.”").length === 1 && say("1. The tip (1 min)").length === 0, "control: the demo script's steps are read as the guide's: name, minutes, sentence");
-/** A document that tells the presenter about Play: it plays by itself, stops for Your turn, Space pauses. */
-const tellsPlay = (doc, turn = true) => /\bplays?\b[^.]*\b(by itself|each step)/i.test(doc) && (!turn || /Your turn/.test(doc)) && /\bSpace\b[^.]*\bpause/i.test(doc);
-check(tellsPlay("The page plays by itself and stops for **Your turn**. Space pauses.") && !tellsPlay("Next, the number keys or the arrows move between the steps."), "control: a document that never mentions Play is caught");
+/** A document that tells the presenter nothing moves by itself, and nothing about Play. */
+const tellsStill = (doc, turn = true) => /nothing moves by itself/i.test(doc) && (!turn || /Your turn/.test(doc)) && !/\bplays?\b[^.]*\b(by itself|each step)|\bSpace\b[^.]*\bpause|\bPlay\b/.test(doc);
+check(tellsStill("Nothing moves by itself; the bar says **Your turn**.") && !tellsStill("The page plays by itself and stops for **Your turn**. Space pauses.") && !tellsStill("Nothing moves by itself until you press Play. **Your turn**."), "control: a document that says the page plays, or never says nothing moves by itself, is caught");
 
 // ---- paths -------------------------------------------------------------------------------------------------
 for (const doc of DOCS) {
@@ -97,10 +98,13 @@ check(script.map((s) => s.step).join("|") === guide.map((g) => g.step).join("|")
 const differ = script.filter((s, i) => s.say !== guide[i]?.say).map((s) => s.step);
 check(script.length === 5 && !differ.length, `DEMO_SCRIPT.md says the guide's sentence at every step${differ.length ? ` (differs at ${differ.join(", ")})` : ""}`);
 
-// ---- Play --------------------------------------------------------------------------------------------------
+// ---- nothing moves by itself ---------------------------------------------------------------------------------
 const presenting = text((html.match(/data-vc-chapter="present"[\s\S]*?<p class="vc-guide__lead">([\s\S]*?)<\/p>/) || [, ""])[1]);
-check(tellsPlay(presenting, false), `the guide's presenting chapter says the page plays by itself and Space pauses it ("${presenting}")`);
-for (const doc of ["README.md", "DEMO_SCRIPT.md"]) check(tellsPlay(norm(read(doc))), `${doc} says the page plays by itself, stops for Your turn and Space pauses it`);
+check(tellsStill(presenting, false), `the guide's presenting chapter says nothing moves by itself ("${presenting}")`);
+for (const doc of ["README.md", "DEMO_SCRIPT.md"]) check(tellsStill(norm(read(doc))), `${doc} says nothing moves by itself and names Your turn, and nothing about Play`);
+const { APP } = await import("../js/config.js");
+check(APP.version === "3.0.0" && html.includes('content="Price Variance Agent 3.0.0"') && /version 3\.0\.0/.test(html), `the page and js/config.js say version 3.0.0 (${APP.version})`);
+for (const doc of ["README.md", "DESIGN.md"]) check(/3\.0\.0/.test(read(doc)), `${doc} names version 3.0.0`);
 
 // ---- figures -----------------------------------------------------------------------------------------------
 for (const doc of ["README.md", "DEMO_SCRIPT.md"]) {

@@ -1,14 +1,15 @@
 // The case stays intact: the engine, the data, the six scripts and the live agent are the files of
 // version 1.0.0 (commit 6b40c27), byte for byte, and they give 1.0.0's figures on every decision path.
 //   files    SHA-256 of every module, data file and tool the presenter shell builds on; config.js with
-//            its version masked, the only line 2.0.0 changes there
+//            its version masked, the only line 2.0.0 changes there; the files 3.0.0 changes or removes
+//            on purpose (CHANGED_ON_PURPOSE) are pinned to their new hash, or to their absence, instead
 //   groups   every comparable group of the world: opportunity, spread, index, benchmark, flagged
 //   paths    every script on every path a person can take (js/sim_check.js): outcome, the options'
 //            figures, the drafts and the report's heading
 // The fixture was written from 1.0.0 with --write and is never rewritten by 2.0.0.
 // Usage: node tests/fingerprint.mjs          prints "FINGERPRINT OK" or the differences
 import { createHash } from "node:crypto";
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 import { APP_ROOT } from "./lib/harness.mjs";
@@ -25,12 +26,22 @@ const UNCHANGED = [
   "tools/build_fx.mjs", "tools/build_world.mjs", "tools/check_world.mjs", "tools/extract_accounts.mjs",
   "tools/source/accounts.json", "tools/source/material_groups.json"
 ];
+// Files 3.0.0 changes on purpose, each pinned to its new SHA-256 (null: removed) and with the reason. Vici 2.0's
+// rule "Nothing is kept" allows only the theme, the language and the guide in storage, so the API key and the
+// memory of failed sources moved from sessionStorage into the page's memory; Vici 2.0's own vici-theme.js
+// sets the theme now. Their behaviour is otherwise 1.0.0's, which tests/unit.mjs and tests/live.mjs still
+// check. The fixture keeps 1.0.0's hash.
+const CHANGED_ON_PURPOSE = {
+  "js/keystore.js": { sha256: "d3c3486e374eb7344fd9ed0dd2119bf3a526a98cd9fbbc4059f5a321794eafee", why: "the API key is held in memory only (Vici: Nothing is kept)" },
+  "js/source_health.js": { sha256: "6fa9696ac12cb12ae1e79d6b726272342768316fbb1f1c3dd62972e0d4738414", why: "failed sources are remembered in memory only (Vici: Nothing is kept)" },
+  "js/theme.js": { sha256: null, why: "Vici 2.0's vici/dist/vici-theme.js sets the theme before the page is drawn" }
+};
 const sha = (s) => createHash("sha256").update(s).digest("hex");
 const read = (f) => readFileSync(path.join(APP_ROOT, f), "utf8");
 const maskVersion = (s) => s.replace(/(\bversion:\s*")[^"]*(")/, "$1…$2");
 
 function files() {
-  const out = Object.fromEntries(UNCHANGED.map((f) => [f, sha(read(f))]));
+  const out = Object.fromEntries(UNCHANGED.map((f) => [f, existsSync(path.join(APP_ROOT, f)) ? sha(read(f)) : null]));
   out["js/config.js (version masked)"] = sha(maskVersion(read("js/config.js")));
   return out;
 }
@@ -86,7 +97,14 @@ if (process.argv.includes("--write")) {
 
 const then = JSON.parse(read("tests/fixtures/fingerprint-1.0.0.json"));
 const diffs = [];
-for (const [f, h] of Object.entries(then.files)) if (now.files[f] !== h) diffs.push(`file changed or missing: ${f}`);
+const onPurpose = [];
+for (const [f, h] of Object.entries(then.files)) {
+  const change = CHANGED_ON_PURPOSE[f];
+  if (change) {
+    if (now.files[f] === change.sha256) onPurpose.push(`${f}: ${change.why}`);
+    else diffs.push(`${f} is neither 1.0.0's file nor the one 3.0.0 pins (${change.why})`);
+  } else if (now.files[f] !== h) diffs.push(`file changed or missing: ${f}`);
+}
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 if (!same(now.groups, then.groups)) {
   for (const g of then.groups) {
@@ -104,5 +122,6 @@ if (diffs.length) {
   for (const d of diffs.slice(0, 30)) console.log(`  - ${d}`);
   process.exit(1);
 }
-console.log(`${Object.keys(then.files).length} files byte-identical to 1.0.0, ${then.groups.length} groups and ${Object.keys(then.paths).length} decision paths with 1.0.0's figures.`);
+for (const o of onPurpose) console.log(`CHANGED ON PURPOSE  ${o}`);
+console.log(`${Object.keys(then.files).length - onPurpose.length} files byte-identical to 1.0.0, ${onPurpose.length} changed on purpose, ${then.groups.length} groups and ${Object.keys(then.paths).length} decision paths with 1.0.0's figures.`);
 console.log("FINGERPRINT OK");

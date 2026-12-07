@@ -29,7 +29,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: VictorPflueger/ViciDesign
-          ref: b2c302cd896a2e92938a64dca540ea0c690be52c
+          ref: bc5a0e6c168528a2f8efdf2c28bbffa9fde5f235
           path: ViciDesign
           fetch-depth: 0
       # Victor's website, next to the app once its card for this prototype exists, so tests/page-icon.mjs

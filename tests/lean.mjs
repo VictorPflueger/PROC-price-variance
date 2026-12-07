@@ -1,7 +1,10 @@
 // How lean the prototype stays: limits a change has to argue with. Node.js only.
-//   shell    the presenter is at most 8 modules of its own (main, app, view, story, run, plain, estimate,
-//            live) and 1,400 lines; everything else in js/ is 1.0.0's engine, tools, agent and simulation
-//   app      at most 7,800 lines of JavaScript in js/ (11,723 in 1.0.0) and one stylesheet of at most
+//   shell    the presenter is at most 10 modules of its own (main, app, view, story, run, plain, estimate,
+//            live, and since 3.0.0 shell and glossary, the Vici 2.0 screen and its written-out short
+//            forms, shared with Rebate Hunter) and 1,600 lines; everything else in js/ is 1.0.0's engine,
+//            tools, agent and simulation
+//   app      at most 7,900 lines of JavaScript in js/ (11,723 in 1.0.0; 7,557 in 2.1.0, 3.0.0 adds the
+//            shared shell) and one stylesheet of at most
 //            450 lines (1,446 in six files in 1.0.0); vici/ is Vici's, tests/ and tools/ aren't the app
 //   network  two modules make requests: js/anthropic.js (a live run) and js/opendata.js (the ECB's rate,
 //            a tool of the live agent); no module or page names another host to call
@@ -17,8 +20,8 @@ import { existsSync, readFileSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { APP_ROOT } from "./lib/harness.mjs";
 
-const LIMITS = { shellModules: 8, shellLines: 1400, jsLines: 7800, cssFiles: 1, cssLines: 450, readmeWords: 900, scriptWords: 700, designWords: 500 };
-const SHELL = ["main.js", "app.js", "view.js", "story.js", "run.js", "plain.js", "estimate.js", "live.js"];
+const LIMITS = { shellModules: 10, shellLines: 1600, jsLines: 7900, cssFiles: 1, cssLines: 450, readmeWords: 900, scriptWords: 700, designWords: 500 };
+const SHELL = ["main.js", "app.js", "view.js", "story.js", "run.js", "plain.js", "estimate.js", "live.js", "shell.js", "glossary.js"];
 const NET = /\bfetch\s*\(|XMLHttpRequest|WebSocket|new EventSource|navigator\.sendBeacon/;
 const HOSTS = /https?:\/\/([a-z0-9.-]+\.[a-z]{2,})/gi;
 const CALLED = new Set(["api.anthropic.com", "api.frankfurter.dev"]);
