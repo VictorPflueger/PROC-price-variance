@@ -125,7 +125,7 @@ const STAGES = {
       h("ul", { class: "legend", "aria-label": "Legend" },
         h("li", {}, h("span", { class: "legend-mark legend-mark--best" }), `best price at volume${s.best ? `, ${s.best}` : ""}`),
         h("li", {}, h("span", { class: "legend-mark legend-mark--unexplained" }), "no reason explains it"),
-        h("li", {}, h("span", { class: "legend-mark legend-mark--justified" }), "an urgent order with a recorded reason"))];
+        h("li", {}, h("span", { class: "legend-mark legend-mark--justified" }), "urgent, with a recorded reason"))];
   },
 
   // The options as one table, a compact row each, so all of them, accepting the gap included, stand above the

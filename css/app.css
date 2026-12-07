@@ -17,8 +17,8 @@
 
 /* The stage takes the wider column, the agent's story the narrower one. */
 .vc-screen__body { --vc-screen-split: minmax(0, 7fr) minmax(0, 5fr); }
-/* At the decision the options take more of the width, so all four, accepting the gap included, show above the bar. */
-body[data-step="decide"] .vc-screen__body { --vc-screen-split: minmax(0, 2fr) minmax(0, 1fr); }
+/* From like for like to the decision the stage takes more of the width, so the conversion, the chart with its legend and all four options stand above the bar. */
+body:is([data-step="compare"], [data-step="gap"], [data-step="decide"]) .vc-screen__body { --vc-screen-split: minmax(0, 2fr) minmax(0, 1fr); }
 
 .head-text { min-width: 0; }
 .relation { margin: var(--vc-space-1) 0 0; color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); }
@@ -97,7 +97,7 @@ body[data-step="decide"] .vc-screen__body { --vc-screen-split: minmax(0, 2fr) mi
 .bar[data-best="true"] .bar-who, .bar[data-best="true"] .bar-year { color: var(--vc-text); font-weight: var(--vc-weight-semibold); }
 /* The best price as a line through every bar, at the same place in each. */
 .bar-mark { position: absolute; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; background: var(--vc-text); }
-.legend { display: flex; flex-wrap: wrap; gap: var(--vc-space-1) var(--vc-space-4); margin: var(--vc-space-1) 0 0; padding: 0; list-style: none; color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); }
+.legend { display: flex; flex-wrap: wrap; gap: var(--vc-space-1) var(--vc-space-4); margin: var(--vc-space-2) 0 0; padding: 0; list-style: none; color: var(--vc-text-muted); font-size: var(--vc-font-size-sm); }
 .legend li { display: inline-flex; align-items: center; gap: var(--vc-space-2); margin: 0; }
 .legend li::before { content: none; }
 .legend-mark { display: inline-block; flex: none; width: 1.25rem; height: 0.75rem; }
@@ -199,6 +199,18 @@ body[data-step="decide"] .vc-screen__body { --vc-screen-split: minmax(0, 2fr) mi
   .options :is(th, td) { padding-block: var(--vc-space-1); }
   .options thead th { padding-block: var(--vc-space-hair); }
   .draft-body { max-height: 7rem; }
+  .conv { padding-block: var(--vc-space-2); }
+  /* The conversion takes the wider column, so its notes keep to a line or two and its result stands above the bar. */
+  .normalise { grid-template-columns: minmax(0, 4fr) minmax(0, 3fr); }
+  .like :is(th, td) { padding-block: var(--vc-space-1); }
+  .conv-title { margin-bottom: var(--vc-space-1); }
+  /* Each step on one line where it fits: the label, then the value with its note running after it. */
+  .conv-steps li { display: block; padding-left: 6.5rem; text-indent: -6.5rem; }
+  .conv-label { display: inline-block; width: 6.5rem; text-indent: 0; padding-top: 0; }
+  .conv-value, .conv-note { display: inline; }
+  .conv-note { margin-left: var(--vc-space-2); }
+  .conv-steps li[data-last="true"] .conv-value { font-size: var(--vc-font-size-md); }
+  .conv-steps li { padding-block: var(--vc-space-1); }
 }
 @media (max-width: 74.99em) {
   .normalise { grid-template-columns: minmax(0, 1fr); }
